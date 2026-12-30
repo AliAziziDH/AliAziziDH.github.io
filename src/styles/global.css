@@ -83,7 +83,7 @@ button:focus-visible {
 
 main.shell {
   flex: 1 0 auto;
-  padding-block: clamp(2rem, 4.5vw, 3.5rem);
+  padding-block: clamp(1.75rem, 3.2vw, 2.5rem);
 }
 
 /* Header & Navigation */
@@ -215,6 +215,11 @@ p {
   border-top: 1px solid var(--hair);
 }
 
+.section--featured {
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -245,20 +250,26 @@ p {
   min-height: 1.75rem;
 }
 
-/* Visual Interest Worlds — Primary Entry Paths on Homepage */
+/* Visual Interest Worlds — Compact Entry Strip on Homepage */
 .worlds-grid {
   list-style: none;
-  margin: var(--space-6) 0 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
-@media (min-width: 44rem) {
+@media (min-width: 34rem) {
   .worlds-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 56rem) {
+  .worlds-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 }
 
@@ -266,6 +277,7 @@ p {
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   border: 1px solid var(--hair);
   background-color: var(--paper);
   text-decoration: none;
@@ -282,7 +294,7 @@ p {
 
 .world-visual {
   width: 100%;
-  aspect-ratio: 16 / 7;
+  height: 4.5rem;
   background-color: var(--surface);
   border-bottom: 1px solid var(--hair);
   display: flex;
@@ -303,7 +315,7 @@ p {
 }
 
 .world-body {
-  padding: var(--space-4) var(--space-6) var(--space-6);
+  padding: 0.7rem 0.85rem 0.8rem;
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
@@ -314,28 +326,32 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  margin-bottom: 0.3rem;
 }
 
-.world-title {
-  margin: 0 0 var(--space-2);
-  font-size: 1.2rem;
+.world-label {
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.world-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+  transition: transform var(--transition-fast);
+}
+
+.world-tile:hover .world-arrow {
+  transform: translateX(2px);
 }
 
 .world-desc {
-  margin: 0 0 var(--space-4);
-  font-size: 0.9375rem;
-  color: var(--mute);
-  flex: 1 0 auto;
-}
-
-.world-cta {
-  font-family: var(--font-mono);
+  margin: 0;
   font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--accent-text);
+  line-height: 1.45;
+  color: var(--mute);
 }
 
 /* Visual-First Project Showcase Grid */
@@ -387,8 +403,25 @@ p {
   transition: transform var(--transition-fast);
 }
 
+.showcase-media--contain {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.625rem;
+}
+
+.showcase-media--light {
+  background-color: #ffffff;
+}
+
 .showcase-frame:hover .showcase-media {
-  transform: scale(1.025);
+  transform: scale(1.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  .showcase-media--light,
+  .prose figure img {
+    filter: brightness(0.82) contrast(1.05);
+  }
 }
 
 .project-header {
@@ -608,6 +641,17 @@ td {
   padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--hair);
   vertical-align: top;
+}
+
+.prose th,
+.prose td {
+  min-width: 9rem;
+}
+
+.prose table code {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
 }
 
 th {

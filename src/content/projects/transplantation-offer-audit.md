@@ -21,6 +21,8 @@ media:
   src: "/images/transplantation/leakage_waterfall.png"
   alt: "Waterfall chart showing a 99.3% organ allocation accuracy claim dropping across leakage removal and donor-disjoint splitting."
   kind: "image"
+  fit: "contain"
+  tone: "light"
   pendingAliAsset: false
 conversationPrompt: "Working on healthcare allocation models, leakage audits, or donor-disjoint evaluation? Happy to compare notes."
 links:

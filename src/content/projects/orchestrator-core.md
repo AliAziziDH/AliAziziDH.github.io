@@ -22,6 +22,8 @@ media:
   src: "/images/orchestrator-core-arch.png"
   alt: "Architecture diagram of orchestrator_core covering SLSQP blending, conformal intervals, atomic ledger, and HITL governance."
   kind: "image"
+  fit: "contain"
+  tone: "light"
   pendingAliAsset: false
 conversationPrompt: "Building reproducible ML pipelines, conformal intervals, or Python control planes? Let's compare architectures."
 links:

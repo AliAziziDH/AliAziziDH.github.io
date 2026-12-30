@@ -14,6 +14,10 @@ const MediaSchema = z.object({
     .regex(/^\/images\/.+\.(png|webp|avif|jpg|jpeg|mp4|webm)$/, 'Media must live under /images/'),
   alt: z.string().min(8).max(160),
   kind: z.enum(['image', 'video']).default('image'),
+  /** Use 'contain' for charts/diagrams so axis labels never clip; 'cover' for full-bleed UI/covers. */
+  fit: z.enum(['cover', 'contain']).default('cover'),
+  /** 'light' dims bright white figures gently in dark mode so rectangles do not glare. */
+  tone: z.enum(['dark', 'light']).default('dark'),
   poster: z
     .string()
     .regex(/^\/images\/.+\.(png|webp|avif|jpg|jpeg)$/)

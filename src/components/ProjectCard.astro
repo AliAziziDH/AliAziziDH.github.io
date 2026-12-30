@@ -58,7 +58,11 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
         />
       ) : (
         <img
-          class="showcase-media"
+          class:list={[
+            'showcase-media',
+            data.media.fit === 'contain' && 'showcase-media--contain',
+            data.media.tone === 'light' && 'showcase-media--light',
+          ]}
           src={data.media.src}
           alt={data.media.alt}
           width="800"
