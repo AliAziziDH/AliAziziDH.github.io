@@ -27,6 +27,8 @@ function resolvePrimaryHref(): string {
       return data.links.paper ?? `/projects/${id}/`;
     case 'View Product':
       return data.links.product ?? `/projects/${id}/`;
+    case 'Explore Build':
+      return `/projects/${id}/`;
   }
 }
 

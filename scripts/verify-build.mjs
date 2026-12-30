@@ -165,6 +165,31 @@ for (const file of htmlFiles) {
       }
     }
   }
+
+  for (const linkEl of root.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')) {
+    const href = linkEl.getAttribute('href') || '';
+    if (href.startsWith('/')) {
+      const diskPath = path.join(DIST_DIR, href);
+      if (!fs.existsSync(diskPath)) {
+        fail(`${route}: missing icon/manifest asset in dist: ${href}`);
+      }
+    }
+  }
+}
+
+// 1b. Verify required webmanifest icons exist in dist
+const manifestPath = path.join(DIST_DIR, 'site.webmanifest');
+if (!fs.existsSync(manifestPath)) {
+  fail('Missing site.webmanifest in dist.');
+} else {
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  for (const icon of manifest.icons || []) {
+    if (icon.src && icon.src.startsWith('/')) {
+      if (!fs.existsSync(path.join(DIST_DIR, icon.src))) {
+        fail(`site.webmanifest references missing icon in dist: ${icon.src}`);
+      }
+    }
+  }
 }
 
 // 2. Visual-first homepage check: every featured item must render an image or video

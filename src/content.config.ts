@@ -48,6 +48,7 @@ const projects = defineCollection({
         'Play',
         'Inspect Code',
         'View Product',
+        'Explore Build',
       ]),
       status: z.enum(['building', 'active', 'maintained', 'research', 'archived']),
       audience: z.enum(['hub', 'commercial', 'both']).default('hub'),
@@ -99,6 +100,7 @@ const projects = defineCollection({
           'Inspect Code': data.links.repo,
           'Read Paper': data.links.paper ?? (data.hasCaseStudy ? '/case-study/' : undefined),
           'View Product': data.links.product,
+          'Explore Build': data.hasCaseStudy ? '/case-study/' : undefined,
         };
 
         if (!primaryByVerb[data.actionVerb]) {

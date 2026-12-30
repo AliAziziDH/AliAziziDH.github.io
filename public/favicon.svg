@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #FBFBF9; stroke: #D8DCE0; }
+    .body { fill: #141619; }
+    .vertex { fill: #0F5468; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #111315; stroke: #2A3038; }
+      .body { fill: #E8E9E6; }
+      .vertex { fill: #5BC0DE; }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="62" height="62" rx="10" stroke-width="2"/>
+  <path class="body" fill-rule="evenodd" d="M 18,14 L 31,14 L 50,33 L 50,46 L 46,50 L 21,50 L 14,43 L 14,18 Z M 21.5,21.5 L 21.5,39.8 L 24.2,42.5 L 42.5,42.5 L 42.5,36.0 L 28.0,21.5 Z"/>
+  <path class="vertex" d="M 38.5,14 L 47,14 L 50,17 L 50,25.5 Z"/>
+</svg>

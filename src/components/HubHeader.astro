@@ -12,7 +12,22 @@ const isAbout = currentPath === '/about/';
 <header class="site-header" data-nav-surface="hub">
   <div class="shell header-inner">
     <a class="brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>
-      Ali Azizi
+      <svg
+        class="brand-mark"
+        viewBox="14 14 36 36"
+        width="20"
+        height="20"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          class="brand-mark-body"
+          fill-rule="evenodd"
+          d="M 18,14 L 31,14 L 50,33 L 50,46 L 46,50 L 21,50 L 14,43 L 14,18 Z M 21.5,21.5 L 21.5,39.8 L 24.2,42.5 L 42.5,42.5 L 42.5,36.0 L 28.0,21.5 Z"
+        />
+        <path class="brand-mark-vertex" d="M 38.5,14 L 47,14 L 50,17 L 50,25.5 Z" />
+      </svg>
+      <span>Ali Azizi</span>
     </a>
     <nav aria-label="Primary navigation">
       <ul class="nav-list">
