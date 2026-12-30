@@ -26,6 +26,8 @@ export interface BotFlowScreen {
   caption: string;
   width: number;
   height: number;
+  featured?: boolean;
+  highlights?: string[];
 }
 
 /**
@@ -42,15 +44,31 @@ export const CONTACT: ContactConfig = {
 };
 
 /**
- * Live subscriber-side screens captured from the ALPHA AI production bot
- * (shared with client permission). Displays the client's public plan options
- * and prices as the bot itself presents them in Telegram.
+ * Live subscriber-side screens from the ALPHA AI production bot
+ * (shared with client permission): live scalp-alert output first (00),
+ * followed by the 4-step onboarding, demo, and public plan flow (01–04).
  */
 export const TELEGRAM_BOT_FLOW_MEDIA: BotFlowScreen[] = [
   {
+    step: 'LIVE OUTPUT',
+    src: '/images/telegram-bots/bot-flow/00-scalp-alert.png',
+    alt: 'Live ALPHA AI Telegram scalp alert for SUI-USDT showing a 15-minute candlestick chart with volume and RSI(14), structured entry zone, risk rating, score, and a direct Toobit chart button.',
+    title: 'Live scalp alert with chart',
+    caption:
+      'What active ALPHA AI subscribers receive in Telegram: an automated SUI-USDT 15m chart with Volume and multi-timeframe RSI(14), structured entry and risk fields, and a direct Toobit chart button.',
+    width: 780,
+    height: 1619,
+    featured: true,
+    highlights: [
+      'Auto-rendered candlestick, Volume, and RSI(14) chart attached inline',
+      'Structured Persian signal card with entry zone, risk level, score, and EMA200 trend',
+      'Direct exchange deep-link button (Toobit) paired with risk disclaimer',
+    ],
+  },
+  {
     step: '01',
     src: '/images/telegram-bots/bot-flow/01-welcome.png',
-    alt: 'ALPHA AI Telegram bot welcome screen introducing the 12-hour free trial with a one-tap phone contact button.',
+    alt: 'ALPHA AI Telegram bot welcome screen introducing the 12-hour free trial with a bright blue phone contact button.',
     title: 'Welcome & free demo',
     caption:
       'Opening prompt introducing ALPHA AI, the 12-hour free trial, and one-tap phone-number verification.',
@@ -60,17 +78,17 @@ export const TELEGRAM_BOT_FLOW_MEDIA: BotFlowScreen[] = [
   {
     step: '02',
     src: '/images/telegram-bots/bot-flow/02-demo-active.png',
-    alt: 'ALPHA AI Telegram bot confirmation message activating the 12-hour free demo with expiry timestamp and full Persian reply keyboard.',
+    alt: 'ALPHA AI Telegram bot confirmation message activating the 12-hour free demo with expiry timestamp and color-coded Persian reply keyboard.',
     title: 'Demo activated, full menu',
     caption:
-      'Instant 12-hour demo confirmation with expiry timestamp and full Persian reply-keyboard navigation.',
+      'Instant 12-hour demo confirmation with expiry timestamp and color-coded Persian reply-keyboard navigation.',
     width: 780,
     height: 1688,
   },
   {
     step: '03',
     src: '/images/telegram-bots/bot-flow/03-plans.png',
-    alt: 'ALPHA AI Telegram bot screen comparing ALPHA Silver and ALPHA Gold subscription plans with public monthly rates and selection buttons.',
+    alt: 'ALPHA AI Telegram bot screen comparing ALPHA Silver and ALPHA Gold subscription plans with public monthly rates and blue inline selection buttons.',
     title: 'Silver & Gold plans',
     caption:
       'Side-by-side overview of ALPHA Silver (VIP Tier 1) and ALPHA Gold (VIP Tier 2) benefits and public monthly rates.',
@@ -80,7 +98,7 @@ export const TELEGRAM_BOT_FLOW_MEDIA: BotFlowScreen[] = [
   {
     step: '04',
     src: '/images/telegram-bots/bot-flow/04-plan-duration.png',
-    alt: 'ALPHA AI Telegram bot plan-duration selector showing 1, 2, 6, and 12 month USDT options plus a 15-day exchange referral option.',
+    alt: 'ALPHA AI Telegram bot plan-duration selector showing 1, 2, 6, and 12 month USDT options plus a 15-day exchange referral button.',
     title: 'Plan duration & pricing',
     caption:
       'Multi-duration USDT plan options (1, 2, 6, and 12 months) alongside an exchange-referral trial option.',

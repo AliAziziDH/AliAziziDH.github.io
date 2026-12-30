@@ -6,6 +6,8 @@ import { CONTACT, TELEGRAM_BOT_FLOW_MEDIA, TELEGRAM_BOTS_MEDIA } from '../../dat
 const hasTelegram = Boolean(CONTACT.telegramHandle);
 const hasEmail = Boolean(CONTACT.productEmail);
 const hasContact = hasTelegram || hasEmail;
+const featuredBotScreen = TELEGRAM_BOT_FLOW_MEDIA.find((item) => item.featured);
+const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
 ---
 
 <ProductLayout
@@ -55,39 +57,79 @@ const hasContact = hasTelegram || hasEmail;
       <p class="eyebrow">Live Production Bot &middot; ALPHA AI</p>
       <h2 id="bot-flow-heading">Live Bot Flow</h2>
       <p class="muted" style="margin-bottom: 1.5rem;">
-        Captured from the live ALPHA AI Telegram bot with client permission, showing the actual
-        subscriber flow from welcome and 12-hour free demo activation through public Silver &amp;
-        Gold plan selection as the bot presents it. Click any screen to view full resolution.
+        Captured from the live ALPHA AI Telegram bot with client permission: first, a real live
+        scalp alert delivered to active subscribers, followed by the 4-step onboarding, free demo,
+        and public Silver &amp; Gold plan flow as presented in Telegram. Click any screen to view
+        full resolution.
       </p>
-      <ol class="bot-flow-grid">
-        {TELEGRAM_BOT_FLOW_MEDIA.map((item) => (
-          <li class="bot-flow-step">
-            <figure class="bot-flow-figure">
-              <a
-                class="phone-frame"
-                href={item.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open full-size screenshot: ${item.title}`}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                />
-              </a>
-              <figcaption class="bot-flow-caption">
-                <span class="bot-flow-label">
-                  <span class="bot-flow-step-num" aria-hidden="true">{item.step}</span>
-                  <strong>{item.title}</strong>
-                </span>
-                <span class="bot-flow-desc">{item.caption}</span>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ol>
+
+      {featuredBotScreen && (
+        <figure class="bot-flow-featured">
+          <a
+            class="phone-frame phone-frame--featured"
+            href={featuredBotScreen.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open full-size screenshot: ${featuredBotScreen.title}`}
+          >
+            <img
+              src={featuredBotScreen.src}
+              alt={featuredBotScreen.alt}
+              width={featuredBotScreen.width}
+              height={featuredBotScreen.height}
+            />
+          </a>
+          <figcaption class="bot-flow-featured-body">
+            <span class="badge badge--live" style="align-self: flex-start; margin-bottom: 0.75rem;">
+              {featuredBotScreen.step}
+            </span>
+            <h3>{featuredBotScreen.title}</h3>
+            <p class="muted">{featuredBotScreen.caption}</p>
+            {featuredBotScreen.highlights && featuredBotScreen.highlights.length > 0 && (
+              <ul class="bot-flow-highlights">
+                {featuredBotScreen.highlights.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+            <p class="mono muted bot-flow-bridge">
+              Onboarding &amp; plan flow below (01 &rarr; 04) &darr;
+            </p>
+          </figcaption>
+        </figure>
+      )}
+
+      {botFlowSteps.length > 0 && (
+        <ol class="bot-flow-grid">
+          {botFlowSteps.map((item) => (
+            <li class="bot-flow-step">
+              <figure class="bot-flow-figure">
+                <a
+                  class="phone-frame"
+                  href={item.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open full-size screenshot: ${item.title}`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                  />
+                </a>
+                <figcaption class="bot-flow-caption">
+                  <span class="bot-flow-label">
+                    <span class="bot-flow-step-num" aria-hidden="true">{item.step}</span>
+                    <strong>{item.title}</strong>
+                  </span>
+                  <span class="bot-flow-desc">{item.caption}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   )}
 
