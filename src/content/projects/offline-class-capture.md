@@ -6,7 +6,8 @@ world: "tools"
 actionVerb: "Explore Build"
 status: "active"
 audience: "hub"
-featured: false
+featured: true
+featuredOrder: 4
 hasCaseStudy: true
 year: 2026
 lastUpdated: 2026-12-30
