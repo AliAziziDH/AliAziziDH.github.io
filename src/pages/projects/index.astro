@@ -10,7 +10,8 @@ const hubProjects = allProjects
     const orderA = a.data.featuredOrder ?? 99;
     const orderB = b.data.featuredOrder ?? 99;
     if (orderA !== orderB) return orderA - orderB;
-    return b.data.year - a.data.year;
+    if (b.data.year !== a.data.year) return b.data.year - a.data.year;
+    return b.data.lastUpdated.getTime() - a.data.lastUpdated.getTime();
   });
 
 const worlds = [
