@@ -1,0 +1,67 @@
+---
+import DocumentShell from '../components/DocumentShell.astro';
+import { CONTACT } from '../data/contact';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: `/${string}`;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: `/og/${string}`;
+  productName: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  productName,
+} = Astro.props;
+
+const hasContact = Boolean(CONTACT.telegramHandle || CONTACT.productEmail);
+const buildYear = new Date().getUTCFullYear();
+---
+
+<DocumentShell
+  surface="product"
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogImage={ogImage}
+  ogSiteName={`${productName} — Ali Azizi`}
+  ogType="website"
+>
+  <header class="site-header" data-nav-surface="product">
+    <div class="shell header-inner">
+      <span class="brand">{productName}</span>
+      <nav aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#architecture">Architecture</a></li>
+          <li><a class="nav-link" href="#capabilities">Capabilities</a></li>
+          <li><a class="nav-link" href="#scope">Scope</a></li>
+          <li><a class="nav-link" href="#founder">Built by</a></li>
+          {hasContact && <li><a class="nav-link" href="#inquiries">Inquiries</a></li>}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <slot />
+  </main>
+
+  <footer class="site-footer" data-footer-surface="product">
+    <div class="shell footer-inner">
+      <span>&copy; {buildYear} {productName} &middot; Engineering case study</span>
+      <ul class="footer-links">
+        <li><a href="/" rel="author">Built by Ali Azizi</a></li>
+      </ul>
+    </div>
+  </footer>
+</DocumentShell>

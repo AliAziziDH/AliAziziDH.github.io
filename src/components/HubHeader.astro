@@ -1,0 +1,37 @@
+---
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isProjects = currentPath === '/projects/' || currentPath.startsWith('/projects/');
+const isAbout = currentPath === '/about/';
+---
+
+<header class="site-header" data-nav-surface="hub">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>
+      Ali Azizi
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="/projects/" aria-current={isProjects ? 'page' : undefined}>
+            Projects
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/about/" aria-current={isAbout ? 'page' : undefined}>
+            About
+          </a>
+        </li>
+        <li>
+          <a class="nav-link nav-link--quiet" href="/telegram-bots/">
+            Telegram Bots
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

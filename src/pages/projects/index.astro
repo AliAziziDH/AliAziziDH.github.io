@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import HubLayout from '../../layouts/HubLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const allProjects = await getCollection('projects');
+const hubProjects = allProjects
+  .filter((entry) => entry.data.audience !== 'commercial')
+  .sort((a, b) => {
+    const orderA = a.data.featuredOrder ?? 99;
+    const orderB = b.data.featuredOrder ?? 99;
+    if (orderA !== orderB) return orderA - orderB;
+    return b.data.year - a.data.year;
+  });
+
+const worlds = [
+  {
+    id: 'optimization-now',
+    eyebrow: 'Optimization & RL',
+    label: 'Applied Optimization, Audits & RL',
+    blurb:
+      'Leakage-free evaluation, mathematical optimization, and solver-verified RL environments. Building actively here — open to technical conversations.',
+  },
+  {
+    id: 'games',
+    eyebrow: 'Playable',
+    label: 'Games',
+    blurb: 'Interactive games grounded in stochastic optimization and decision-making mechanics.',
+  },
+  {
+    id: 'tools',
+    eyebrow: 'Open Source',
+    label: 'Libraries & Tools',
+    blurb: 'Modular, CI-tested Python infrastructure for optimization, uncertainty bounds, and ML workflows.',
+  },
+  {
+    id: 'bots-systems',
+    eyebrow: 'Production Systems',
+    label: 'Bots & Automation',
+    blurb: 'Dedicated per-channel Telegram subscription systems and Persian RTL administrative tools.',
+  },
+] as const;
+
+const populatedWorlds = worlds
+  .map((world) => ({
+    ...world,
+    items: hubProjects.filter((p) => p.data.world === world.id),
+  }))
+  .filter((world) => world.items.length > 0);
+---
+
+<HubLayout
+  title="Projects — Ali Azizi"
+  description="Visual directory of things Ali Azizi makes across optimization, games, Python tools, and custom Telegram systems."
+  canonicalPath="/projects/"
+  ogTitle="Projects — Ali Azizi"
+  ogDescription="Visual showcase of Ali Azizi's optimization audits, playable games, Python libraries, and Telegram subscription systems."
+  ogImage="/og/hub-default.png"
+>
+  <header>
+    <p class="eyebrow">Directory</p>
+    <h1>Projects by World</h1>
+    <p class="lead">
+      Every artifact below links directly to live code, a playable build, or a system architecture
+      showcase.
+    </p>
+  </header>
+
+  {populatedWorlds.map((world) => (
+    <section id={world.id} class="section" aria-labelledby={`heading-${world.id}`}>
+      <p class="eyebrow">{world.eyebrow}</p>
+      <h2 id={`heading-${world.id}`}>{world.label}</h2>
+      <p class="muted" style="margin-bottom: 1.5rem;">{world.blurb}</p>
+
+      <ul class="showcase-grid">
+        {world.items.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </ul>
+    </section>
+  ))}
+</HubLayout>

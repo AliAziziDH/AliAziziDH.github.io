@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import HubLayout from '../../layouts/HubLayout.astro';
+import { CONTACT } from '../../data/contact';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries
+    .filter((entry) => entry.data.hasCaseStudy && entry.data.audience !== 'commercial')
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { project: entry },
+    }));
+}
+
+const { project } = Astro.props;
+const { data, id } = project;
+const { Content } = await render(project);
+
+const statusLabels: Record<typeof data.status, string> = {
+  building: 'Building Now',
+  active: 'Active',
+  maintained: 'Maintained',
+  research: 'Research',
+  archived: 'Archived',
+};
+
+const primaryLink = data.links.repo ?? data.links.demo ?? data.links.paper ?? data.links.product;
+const isExternalPrimary = Boolean(primaryLink && primaryLink.startsWith('http'));
+const updatedLabel = data.lastUpdated.toISOString().slice(0, 10);
+---
+
+<HubLayout
+  title={`${data.title} — Ali Azizi`}
+  description={data.summary}
+  canonicalPath={`/projects/${id}/`}
+  ogTitle={data.ogTitle ?? `${data.title} — Ali Azizi`}
+  ogDescription={data.ogDescription ?? data.summary}
+  ogImage={(data.ogImage ?? '/og/hub-default.png') as `/og/${string}`}
+  ogType="article"
+>
+  <div class="shell--narrow">
+    <p class="mono" style="margin-bottom: 1.25rem;">
+      <a href="/projects/">&larr; All Projects</a>
+    </p>
+
+    <article>
+      <header>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+
+        <div class="project-meta" style="margin-bottom: 1.25rem;">
+          <span class="badge">{statusLabels[data.status]}</span>
+          <span>{data.year}</span>
+          <span>&middot; Updated {updatedLabel}</span>
+          {data.keyMetric && <span>&middot; {data.keyMetric}</span>}
+        </div>
+
+        <div class="project-actions">
+          {primaryLink && (
+            <a
+              class="cta-button"
+              href={primaryLink}
+              rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
+            >
+              {data.actionVerb} &rarr;
+            </a>
+          )}
+          <span class="mono muted">{data.stack.join(' · ')}</span>
+        </div>
+      </header>
+
+      <div class="prose section">
+        <Content />
+      </div>
+
+      {data.conversationPrompt && (
+        <aside class="talk-strip section" aria-label="Conversation invitation">
+          <p class="eyebrow">Let's Talk</p>
+          <p>{data.conversationPrompt}</p>
+          <div class="project-actions">
+            {CONTACT.hubEmail && (
+              <a class="cta-button" href={`mailto:${CONTACT.hubEmail}`}>
+                Message me &rarr;
+              </a>
+            )}
+            <a class="cta-secondary" href={CONTACT.linkedin} rel="noopener noreferrer">
+              Connect on LinkedIn
+            </a>
+          </div>
+        </aside>
+      )}
+    </article>
+  </div>
+</HubLayout>

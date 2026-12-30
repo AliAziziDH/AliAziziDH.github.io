@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data, id } = project;
+
+const statusLabels: Record<typeof data.status, string> = {
+  building: 'Building Now',
+  active: 'Active',
+  maintained: 'Maintained',
+  research: 'Research',
+  archived: 'Archived',
+};
+
+function resolvePrimaryHref(): string {
+  switch (data.actionVerb) {
+    case 'Play':
+    case 'Run Demo':
+      return data.links.demo ?? `/projects/${id}/`;
+    case 'Inspect Code':
+      return data.links.repo ?? `/projects/${id}/`;
+    case 'Read Paper':
+      return data.links.paper ?? `/projects/${id}/`;
+    case 'View Product':
+      return data.links.product ?? `/projects/${id}/`;
+  }
+}
+
+const primaryHref = resolvePrimaryHref();
+const isExternalPrimary = primaryHref.startsWith('http');
+const caseStudyHref = data.hasCaseStudy ? `/projects/${id}/` : null;
+const frameHref = caseStudyHref ?? primaryHref;
+const isExternalFrame = frameHref.startsWith('http');
+const isLiveStatus = data.status === 'building' || data.status === 'active';
+---
+
+<li class="showcase-item" data-featured={data.featured ? 'true' : 'false'}>
+  {data.media && (
+    <a
+      class="showcase-frame"
+      href={frameHref}
+      rel={isExternalFrame ? 'noopener noreferrer' : undefined}
+    >
+      {data.media.kind === 'video' ? (
+        <video
+          class="showcase-media"
+          src={data.media.src}
+          poster={data.media.poster}
+          autoplay
+          loop
+          muted
+          playsinline
+          aria-label={data.media.alt}
+        />
+      ) : (
+        <img
+          class="showcase-media"
+          src={data.media.src}
+          alt={data.media.alt}
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="500"
+        />
+      )}
+    </a>
+  )}
+
+  <div class="project-header">
+    <h3 class="project-title">
+      <a href={frameHref} rel={isExternalFrame ? 'noopener noreferrer' : undefined}>
+        {data.title}
+      </a>
+    </h3>
+    <div class="project-meta">
+      <span class:list={['badge', isLiveStatus && 'badge--live']}>
+        {statusLabels[data.status]}
+      </span>
+      {data.keyMetric && <span>{data.keyMetric}</span>}
+    </div>
+  </div>
+
+  <p class="project-summary">{data.summary}</p>
+
+  <div class="project-actions">
+    <a
+      class="action-primary"
+      href={primaryHref}
+      rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
+    >
+      {data.actionVerb} &rarr;
+    </a>
+
+    {caseStudyHref && caseStudyHref !== primaryHref && (
+      <a class="action-secondary" href={caseStudyHref}>
+        Deep Dive
+      </a>
+    )}
+
+    <span class="mono muted">{data.stack.slice(0, 3).join(' · ')}</span>
+  </div>
+</li>

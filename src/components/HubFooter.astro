@@ -1,0 +1,27 @@
+---
+import { CONTACT } from '../data/contact';
+
+const buildYear = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer" data-footer-surface="hub">
+  <div class="shell footer-inner">
+    <span>&copy; {buildYear} Ali Azizi</span>
+    <ul class="footer-links">
+      {CONTACT.hubEmail && (
+        <li>
+          <a href={`mailto:${CONTACT.hubEmail}`}>{CONTACT.hubEmail}</a>
+        </li>
+      )}
+      <li>
+        <a href={CONTACT.github} rel="me noopener noreferrer">GitHub</a>
+      </li>
+      <li>
+        <a href={CONTACT.linkedin} rel="me noopener noreferrer">LinkedIn</a>
+      </li>
+      <li>
+        <a href={CONTACT.kaggle} rel="me noopener noreferrer">Kaggle</a>
+      </li>
+    </ul>
+  </div>
+</footer>

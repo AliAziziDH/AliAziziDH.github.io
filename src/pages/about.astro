@@ -1,0 +1,88 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import { CONTACT } from '../data/contact';
+---
+
+<HubLayout
+  title="About — Ali Azizi"
+  description="What Ali Azizi is building now across optimization, solver-verified RL environments, games, and custom Telegram systems."
+  canonicalPath="/about/"
+  ogTitle="About — Ali Azizi"
+  ogDescription="Current focus, active builds, and direct links for Ali Azizi."
+  ogImage="/og/hub-default.png"
+>
+  <div class="shell--narrow">
+    <header>
+      <p class="eyebrow">Now &middot; December 2026</p>
+      <h1>What I'm Building</h1>
+      <p class="lead">
+        This site is a living showcase of things I make — not a resume. For full academic and work
+        chronology, see <a href={CONTACT.linkedin} rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="focus-heading">
+      <h2 id="focus-heading">Active Worlds</h2>
+      <dl class="spec-grid">
+        <div class="spec-row">
+          <dt class="spec-term">Optimization &amp; RL</dt>
+          <dd class="spec-desc">
+            Applied optimization research at Sharif University of Technology, leakage-free ML
+            evaluation, and solver-verified reinforcement learning environments.
+          </dd>
+        </div>
+        <div class="spec-row">
+          <dt class="spec-term">Telegram Systems</dt>
+          <dd class="spec-desc">
+            Custom per-channel subscription automation, invite-link access control, and Persian RTL
+            admin workflows (<a href="/telegram-bots/">engineering showcase</a>).
+          </dd>
+        </div>
+        <div class="spec-row">
+          <dt class="spec-term">Games &amp; Tools</dt>
+          <dd class="spec-desc">
+            Decision puzzles driven by mathematical optimization mechanics (starting with
+            <a href="/projects/allocator/">Allocator</a>) and modular Python libraries.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="background-heading">
+      <h2 id="background-heading">In One Line</h2>
+      <p>
+        M.Sc. student in Optimization at Sharif University of Technology (ranked 1st nationally in
+        the Iranian graduate entrance exam) and former Graduate Research &amp; Teaching Assistant
+        at Texas Tech University (three semesters of doctoral coursework; no degree conferred). Full
+        background on <a href={CONTACT.linkedin} rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="talk-about-heading">
+      <div class="talk-strip">
+        <p class="eyebrow">Talk Shop</p>
+        <h2 id="talk-about-heading">Say hello</h2>
+        <p>
+          If you are working on applied optimization, solver-verified RL environments, games, or
+          high-scale Telegram systems, I am always glad to exchange ideas.
+        </p>
+        <ul class="link-bar" style="margin-top: 0;">
+          {CONTACT.hubEmail && (
+            <li>
+              <a href={`mailto:${CONTACT.hubEmail}`}>{CONTACT.hubEmail}</a>
+            </li>
+          )}
+          <li>
+            <a href={CONTACT.github} rel="me noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a href={CONTACT.linkedin} rel="me noopener noreferrer">LinkedIn</a>
+          </li>
+          <li>
+            <a href={CONTACT.kaggle} rel="me noopener noreferrer">Kaggle</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</HubLayout>

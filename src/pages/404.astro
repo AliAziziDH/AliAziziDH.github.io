@@ -1,0 +1,25 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+---
+
+<HubLayout
+  title="Page Not Found — Ali Azizi"
+  description="The requested page could not be found."
+  canonicalPath="/404/"
+  ogTitle="Page Not Found — Ali Azizi"
+  ogDescription="The requested page could not be found on aliazizidh.github.io."
+  ogImage="/og/hub-default.png"
+  noindex={true}
+>
+  <section aria-labelledby="not-found-heading">
+    <p class="eyebrow">404</p>
+    <h1 id="not-found-heading">Page not found</h1>
+    <p class="lead">
+      The requested route does not exist. Return to the main hub or browse verified projects.
+    </p>
+    <div class="project-actions">
+      <a class="cta-button" href="/">Go to homepage &rarr;</a>
+      <a class="cta-secondary" href="/projects/">Browse projects</a>
+    </div>
+  </section>
+</HubLayout>

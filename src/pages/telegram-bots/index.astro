@@ -1,0 +1,190 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import FounderBlock from '../../components/FounderBlock.astro';
+import { CONTACT, TELEGRAM_BOTS_MEDIA } from '../../data/contact';
+
+const hasTelegram = Boolean(CONTACT.telegramHandle);
+const hasEmail = Boolean(CONTACT.productEmail);
+const hasContact = hasTelegram || hasEmail;
+---
+
+<ProductLayout
+  productName="Telegram Subscription Systems"
+  title="Custom Telegram Subscription Systems — Engineering Proof"
+  description="Engineering architecture, access-control workflows, and RTL admin panel showcase for custom per-channel Telegram subscription bots engineered by Ali Azizi."
+  canonicalPath="/telegram-bots/"
+  ogTitle="Custom Telegram Subscription Systems — Engineering Case Study"
+  ogDescription="Per-channel Telegram subscription automation with invite-link access control, payment verification, and RTL admin tooling — built by Ali Azizi."
+  ogImage="/og/telegram-bots.png"
+>
+  <section aria-labelledby="product-heading">
+    <p class="eyebrow">Engineering Case Study &amp; System Proof</p>
+    <h1 id="product-heading">Custom Telegram Subscription Systems</h1>
+    <p class="lead">
+      Dedicated per-channel Telegram subscription infrastructure covering membership verification,
+      single-use invite links, expiry enforcement, and Persian RTL admin management — proven in a
+      delivered production build serving an unnamed ~900k-audience channel.
+    </p>
+    <p class="muted">
+      Each deployment is engineered specifically for one channel and its own operational workflow —
+      never a shared multi-tenant SaaS bot or reused client codebase.
+    </p>
+
+    {hasContact && (
+      <div class="project-actions" style="margin-top: 1.25rem;">
+        {hasTelegram && CONTACT.telegramHandle && (
+          <a
+            class="cta-button"
+            href={`https://t.me/${CONTACT.telegramHandle}`}
+            rel="noopener noreferrer"
+          >
+            Message on Telegram &rarr;
+          </a>
+        )}
+        {hasEmail && CONTACT.productEmail && (
+          <a class="cta-secondary" href={`mailto:${CONTACT.productEmail}`}>
+            Email technical inquiry
+          </a>
+        )}
+      </div>
+    )}
+  </section>
+
+  {TELEGRAM_BOTS_MEDIA.length > 0 && (
+    <section id="walkthrough" class="section" aria-labelledby="walkthrough-heading">
+      <h2 id="walkthrough-heading">System Walkthrough &amp; RTL Admin Panel</h2>
+      <p>
+        Sanitized visual walkthrough of subscriber onboarding, verification queues, and the Persian
+        RTL administrative interface (all client identities and real user data removed).
+      </p>
+      <div class="prose">
+        {TELEGRAM_BOTS_MEDIA.map((item) => (
+          <figure>
+            {item.kind === 'video' ? (
+              <video
+                src={item.src}
+                autoplay
+                loop
+                muted
+                playsinline
+                controls
+                aria-label={item.alt}
+              />
+            ) : (
+              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+            )}
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section id="architecture" class="section" aria-labelledby="arch-heading">
+    <h2 id="arch-heading">Architecture, Reliability &amp; Data Handling</h2>
+    <dl class="spec-grid">
+      <div class="spec-row">
+        <dt class="spec-term">Isolation</dt>
+        <dd class="spec-desc">
+          Dedicated bot token, database, and container per channel. Client subscriber lists,
+          receipts, and channel configurations are never pooled across tenants.
+        </dd>
+      </div>
+      <div class="spec-row">
+        <dt class="spec-term">Access Control</dt>
+        <dd class="spec-desc">
+          Automated issuance of join-request or single-use invite links coupled with scheduled
+          expiry sweeps and deterministic member removal upon lapse.
+        </dd>
+      </div>
+      <div class="spec-row">
+        <dt class="spec-term">State &amp; Auditability</dt>
+        <dd class="spec-desc">
+          Transactional relational storage (SQLite / PostgreSQL) recording plan transitions,
+          verification approvals, manual overrides, and expiry events with idempotent handlers.
+        </dd>
+      </div>
+      <div class="spec-row">
+        <dt class="spec-term">Operational Hygiene</dt>
+        <dd class="spec-desc">
+          Containerized Python runtime with structured logs, automated backups, and strict separation
+          of secrets via environment configuration.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="capabilities" class="section" aria-labelledby="cap-heading">
+    <h2 id="cap-heading">Core Capabilities</h2>
+    <div class="prose">
+      <ul>
+        <li>
+          <strong>Subscription lifecycle automation:</strong> Multi-tier plan definitions, renewal
+          reminders ahead of expiration, grace windows, and automatic revocation from private
+          channels or groups.
+        </li>
+        <li>
+          <strong>Verification workflows:</strong> Structured payment-receipt review queues or
+          gateway webhooks with duplicate-submission guards and full admin audit history.
+        </li>
+        <li>
+          <strong>Persian RTL administration:</strong> Purpose-built operator workflows for member
+          lookup, manual grant/revoke, broadcast notices, and exportable status summaries.
+        </li>
+        <li>
+          <strong>Custom channel rules:</strong> Support for multi-channel bundles, referral or
+          coupon tracking, and rate-limited support queues tailored to the channel's operations.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="scope" class="section" aria-labelledby="scope-heading">
+    <h2 id="scope-heading">Typical Engagement Scope</h2>
+    <p>
+      This page is an informational engineering overview. Every build is scoped directly against
+      channel size, verification method, number of gated channels, and hosting requirements:
+    </p>
+    <div class="prose">
+      <ul>
+        <li>
+          <strong>Core Subscription Build:</strong> Custom bot, single gated channel or group,
+          relational database, automated expiry enforcement, and containerized deployment handoff.
+        </li>
+        <li>
+          <strong>Extended Operations Build:</strong> Multi-channel tiers, dedicated RTL admin
+          panel, structured audit reporting, and custom operator workflows.
+        </li>
+        <li>
+          <strong>Documentation &amp; Handoff:</strong> Deployment runbook, backup procedure, and
+          clean source ownership without recurring platform lock-in.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <FounderBlock />
+
+  {hasContact && (
+    <section id="inquiries" class="section" aria-labelledby="inquiries-heading">
+      <h2 id="inquiries-heading">Technical Inquiries</h2>
+      <p>
+        For technical questions regarding architecture or custom channel scope, reach out directly:
+      </p>
+      <ul class="link-bar">
+        {hasTelegram && CONTACT.telegramHandle && (
+          <li>
+            <a href={`https://t.me/${CONTACT.telegramHandle}`} rel="noopener noreferrer">
+              Telegram (@{CONTACT.telegramHandle})
+            </a>
+          </li>
+        )}
+        {hasEmail && CONTACT.productEmail && (
+          <li>
+            <a href={`mailto:${CONTACT.productEmail}`}>{CONTACT.productEmail}</a>
+          </li>
+        )}
+      </ul>
+    </section>
+  )}
+</ProductLayout>

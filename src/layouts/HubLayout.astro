@@ -1,0 +1,49 @@
+---
+import DocumentShell from '../components/DocumentShell.astro';
+import HubHeader from '../components/HubHeader.astro';
+import HubFooter from '../components/HubFooter.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: `/${string}`;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: `/og/${string}`;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+---
+
+<DocumentShell
+  surface="hub"
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogImage={ogImage}
+  ogSiteName="Ali Azizi"
+  ogType={ogType}
+  noindex={noindex}
+  jsonLd={jsonLd}
+>
+  <HubHeader currentPath={canonicalPath} />
+  <main id="main-content" class="shell">
+    <slot />
+  </main>
+  <HubFooter />
+</DocumentShell>
