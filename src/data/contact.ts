@@ -18,6 +18,16 @@ export interface ProductMediaItem {
   kind: 'image' | 'video';
 }
 
+export interface BotFlowScreen {
+  step: string;
+  src: `/images/${string}`;
+  alt: string;
+  title: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
 /**
  * Single drop-in configuration for public contact handles.
  * `npm run verify:release` fails before deploy if required fields are null.
@@ -30,6 +40,54 @@ export const CONTACT: ContactConfig = {
   linkedin: 'https://www.linkedin.com/in/aliazizi1/',
   kaggle: 'https://www.kaggle.com/aliazizi1',
 };
+
+/**
+ * Live subscriber-side screens captured from the ALPHA AI production bot
+ * (shared with client permission). Displays the client's public plan options
+ * and prices as the bot itself presents them in Telegram.
+ */
+export const TELEGRAM_BOT_FLOW_MEDIA: BotFlowScreen[] = [
+  {
+    step: '01',
+    src: '/images/telegram-bots/bot-flow/01-welcome.png',
+    alt: 'ALPHA AI Telegram bot welcome screen introducing the 12-hour free trial with a one-tap phone contact button.',
+    title: 'Welcome & free demo',
+    caption:
+      'Opening prompt introducing ALPHA AI, the 12-hour free trial, and one-tap phone-number verification.',
+    width: 780,
+    height: 1688,
+  },
+  {
+    step: '02',
+    src: '/images/telegram-bots/bot-flow/02-demo-active.png',
+    alt: 'ALPHA AI Telegram bot confirmation message activating the 12-hour free demo with expiry timestamp and full Persian reply keyboard.',
+    title: 'Demo activated, full menu',
+    caption:
+      'Instant 12-hour demo confirmation with expiry timestamp and full Persian reply-keyboard navigation.',
+    width: 780,
+    height: 1688,
+  },
+  {
+    step: '03',
+    src: '/images/telegram-bots/bot-flow/03-plans.png',
+    alt: 'ALPHA AI Telegram bot screen comparing ALPHA Silver and ALPHA Gold subscription plans with public monthly rates and selection buttons.',
+    title: 'Silver & Gold plans',
+    caption:
+      'Side-by-side overview of ALPHA Silver (VIP Tier 1) and ALPHA Gold (VIP Tier 2) benefits and public monthly rates.',
+    width: 780,
+    height: 1688,
+  },
+  {
+    step: '04',
+    src: '/images/telegram-bots/bot-flow/04-plan-duration.png',
+    alt: 'ALPHA AI Telegram bot plan-duration selector showing 1, 2, 6, and 12 month USDT options plus a 15-day exchange referral option.',
+    title: 'Plan duration & pricing',
+    caption:
+      'Multi-duration USDT plan options (1, 2, 6, and 12 months) alongside an exchange-referral trial option.',
+    width: 780,
+    height: 1688,
+  },
+];
 
 /**
  * Verified visual proof for /telegram-bots/ rendered from the neutral-brand

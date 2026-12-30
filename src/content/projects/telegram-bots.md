@@ -1,6 +1,6 @@
 ---
 title: "Custom Telegram Subscription Systems"
-summary: "Per-channel Telegram subscription automation with invite-link access control, payment verification, and RTL admin tooling — built for a ~900k-audience channel."
+summary: "Per-channel Telegram subscription automation with invite-link access control, verification, and RTL admin tooling — built for ALPHA AI (~900k audience)."
 category: "commercial-bot"
 world: "bots-systems"
 actionVerb: "View Product"
@@ -16,7 +16,7 @@ stack:
   - Telegram Bot API
   - SQLite
   - Docker
-keyMetric: "Delivered build (~900k audience)"
+keyMetric: "ALPHA AI build (~900k audience)"
 media:
   src: "/images/telegram-bots/dashboard.png"
   alt: "Persian RTL admin dashboard demo for custom Telegram subscription bots showing synthetic KPI tiles and payment feed."

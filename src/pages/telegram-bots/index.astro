@@ -1,7 +1,7 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import FounderBlock from '../../components/FounderBlock.astro';
-import { CONTACT, TELEGRAM_BOTS_MEDIA } from '../../data/contact';
+import { CONTACT, TELEGRAM_BOT_FLOW_MEDIA, TELEGRAM_BOTS_MEDIA } from '../../data/contact';
 
 const hasTelegram = Boolean(CONTACT.telegramHandle);
 const hasEmail = Boolean(CONTACT.productEmail);
@@ -11,10 +11,10 @@ const hasContact = hasTelegram || hasEmail;
 <ProductLayout
   productName="Telegram Subscription Systems"
   title="Custom Telegram Subscription Systems — Engineering Proof"
-  description="Engineering architecture, access-control workflows, and RTL admin panel showcase for custom per-channel Telegram subscription bots engineered by Ali Azizi."
+  description="Live ALPHA AI bot flow, engineering architecture, access-control workflows, and RTL admin panel showcase for custom per-channel Telegram subscription bots engineered by Ali Azizi."
   canonicalPath="/telegram-bots/"
   ogTitle="Custom Telegram Subscription Systems — Engineering Case Study"
-  ogDescription="Per-channel Telegram subscription automation with invite-link access control, payment verification, and RTL admin tooling — built by Ali Azizi."
+  ogDescription="Live ALPHA AI bot flow, invite-link access control, payment verification, and RTL admin tooling for custom per-channel Telegram bots — built by Ali Azizi."
   ogImage="/og/telegram-bots.png"
 >
   <section aria-labelledby="product-heading">
@@ -23,7 +23,7 @@ const hasContact = hasTelegram || hasEmail;
     <p class="lead">
       Dedicated per-channel Telegram subscription infrastructure covering membership verification,
       single-use invite links, expiry enforcement, and Persian RTL admin management — proven in a
-      delivered production build serving an unnamed ~900k-audience channel.
+      delivered production build for ALPHA AI (~900k-audience channel).
     </p>
     <p class="muted">
       Each deployment is engineered specifically for one channel and its own operational workflow —
@@ -49,6 +49,47 @@ const hasContact = hasTelegram || hasEmail;
       </div>
     )}
   </section>
+
+  {TELEGRAM_BOT_FLOW_MEDIA.length > 0 && (
+    <section id="bot-flow" class="section" aria-labelledby="bot-flow-heading">
+      <p class="eyebrow">Live Production Bot &middot; ALPHA AI</p>
+      <h2 id="bot-flow-heading">Live Bot Flow</h2>
+      <p class="muted" style="margin-bottom: 1.5rem;">
+        Captured from the live ALPHA AI Telegram bot with client permission, showing the actual
+        subscriber flow from welcome and 12-hour free demo activation through public Silver &amp;
+        Gold plan selection as the bot presents it. Click any screen to view full resolution.
+      </p>
+      <ol class="bot-flow-grid">
+        {TELEGRAM_BOT_FLOW_MEDIA.map((item) => (
+          <li class="bot-flow-step">
+            <figure class="bot-flow-figure">
+              <a
+                class="phone-frame"
+                href={item.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open full-size screenshot: ${item.title}`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                />
+              </a>
+              <figcaption class="bot-flow-caption">
+                <span class="bot-flow-label">
+                  <span class="bot-flow-step-num" aria-hidden="true">{item.step}</span>
+                  <strong>{item.title}</strong>
+                </span>
+                <span class="bot-flow-desc">{item.caption}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 
   {TELEGRAM_BOTS_MEDIA.length > 0 && (
     <section id="walkthrough" class="section" aria-labelledby="walkthrough-heading">

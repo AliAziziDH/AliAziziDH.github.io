@@ -1,6 +1,6 @@
 ---
 import DocumentShell from '../components/DocumentShell.astro';
-import { CONTACT, TELEGRAM_BOTS_MEDIA } from '../data/contact';
+import { CONTACT, TELEGRAM_BOT_FLOW_MEDIA, TELEGRAM_BOTS_MEDIA } from '../data/contact';
 
 export interface Props {
   title: string;
@@ -23,6 +23,7 @@ const {
 } = Astro.props;
 
 const hasContact = Boolean(CONTACT.telegramHandle || CONTACT.productEmail);
+const hasBotFlow = TELEGRAM_BOT_FLOW_MEDIA.length > 0;
 const hasWalkthrough = TELEGRAM_BOTS_MEDIA.length > 0;
 const buildYear = new Date().getUTCFullYear();
 ---
@@ -43,6 +44,7 @@ const buildYear = new Date().getUTCFullYear();
       <span class="brand">{productName}</span>
       <nav aria-label="Page sections">
         <ul class="nav-list">
+          {hasBotFlow && <li><a class="nav-link" href="#bot-flow">Live Flow</a></li>}
           {hasWalkthrough && <li><a class="nav-link" href="#walkthrough">Panel Demo</a></li>}
           <li><a class="nav-link" href="#architecture">Architecture</a></li>
           <li><a class="nav-link" href="#capabilities">Capabilities</a></li>

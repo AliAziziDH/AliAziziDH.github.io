@@ -704,6 +704,99 @@ th {
   margin-top: var(--space-8);
 }
 
+/* Live phone-frame bot-flow gallery (/telegram-bots/) */
+.bot-flow-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 36rem) {
+  .bot-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+}
+
+@media (min-width: 56rem) {
+  .bot-flow-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.bot-flow-step {
+  min-width: 0;
+}
+
+.bot-flow-figure {
+  margin: 0 auto;
+  max-width: 19rem;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 36rem) {
+  .bot-flow-figure {
+    max-width: none;
+    margin: 0;
+  }
+}
+
+.phone-frame {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  background-color: #0e1621;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.phone-frame:hover {
+  border-color: var(--accent-text);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.phone-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bot-flow-caption {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bot-flow-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.bot-flow-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.bot-flow-desc {
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
 /* 2-column visual proof gallery (/telegram-bots/) */
 .gallery-grid {
   display: grid;
