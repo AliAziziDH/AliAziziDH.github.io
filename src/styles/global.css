@@ -161,6 +161,7 @@ h3 {
   line-height: 1.2;
   margin-top: 0;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 h1 {
@@ -182,6 +183,16 @@ p {
   margin-top: 0;
   margin-bottom: var(--space-4);
   max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+dd,
+figcaption,
+.prose li,
+.bot-flow-highlights li,
+.bot-flow-desc,
+.world-desc {
+  text-wrap: pretty;
 }
 
 .lead {

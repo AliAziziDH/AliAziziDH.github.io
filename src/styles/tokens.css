@@ -15,7 +15,7 @@
 
   --text-base: 1.0625rem; /* 17px */
   --leading-base: 1.65;
-  --measure: 64ch;
+  --measure: 40rem; /* 640px: unified right edge for .lead (~66 chars) and body (~74 chars) */
   --container-max: 52rem;
 
   --space-1: 0.25rem;
