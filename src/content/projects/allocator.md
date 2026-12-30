@@ -20,7 +20,7 @@ media:
   src: "/images/allocator-cover.png"
   alt: "Visual cover for Allocator — 10 rounds, 100 units stochastic resource-allocation puzzle on Google Playground."
   kind: "image"
-  pendingAliAsset: true
+  pendingAliAsset: false
 conversationPrompt: "Interested in optimization-driven game mechanics or interactive decision puzzles? Always up to chat."
 links:
   demo: "https://playground.google/game/7492000440794779794"

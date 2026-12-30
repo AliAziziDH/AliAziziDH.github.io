@@ -30,6 +30,7 @@ picture,
 video,
 svg {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -382,6 +383,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform var(--transition-fast);
 }
 
@@ -552,6 +554,8 @@ p {
   background-color: var(--surface);
   padding: 0.1em 0.35em;
   border: 1px solid var(--hair);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .prose pre {
@@ -588,10 +592,14 @@ p {
 }
 
 table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9375rem;
   margin-block: var(--space-6);
+  -webkit-overflow-scrolling: touch;
 }
 
 th,
@@ -650,6 +658,40 @@ th {
   border: 1px solid var(--hair);
   padding: var(--space-6);
   margin-top: var(--space-8);
+}
+
+/* 2-column visual proof gallery (/telegram-bots/) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gallery-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hair);
+  background-color: var(--surface);
+}
+
+.gallery-item figcaption {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--mute);
 }
 
 /* Footer */

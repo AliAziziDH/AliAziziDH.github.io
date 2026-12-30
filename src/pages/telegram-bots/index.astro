@@ -52,14 +52,19 @@ const hasContact = hasTelegram || hasEmail;
 
   {TELEGRAM_BOTS_MEDIA.length > 0 && (
     <section id="walkthrough" class="section" aria-labelledby="walkthrough-heading">
-      <h2 id="walkthrough-heading">System Walkthrough &amp; RTL Admin Panel</h2>
-      <p>
-        Sanitized visual walkthrough of subscriber onboarding, verification queues, and the Persian
-        RTL administrative interface (all client identities and real user data removed).
-      </p>
-      <div class="prose">
+      <p class="eyebrow">Visual Proof &middot; Persian RTL Admin Panel</p>
+      <h2 id="walkthrough-heading">Admin Panel Walkthrough</h2>
+      <div class="talk-strip" style="margin-bottom: 1.5rem;" role="note" aria-label="Sample data disclaimer">
+        <p style="margin-bottom: 0;">
+          <strong>Demo data notice:</strong> All revenue totals, subscriber counts, plan prices,
+          member names, and payment settings shown in the screenshots below are synthetic
+          demonstration data from a neutral-brand RTL panel build — not real client figures or
+          published pricing.
+        </p>
+      </div>
+      <div class="gallery-grid">
         {TELEGRAM_BOTS_MEDIA.map((item) => (
-          <figure>
+          <figure class="gallery-item">
             {item.kind === 'video' ? (
               <video
                 src={item.src}
@@ -71,7 +76,7 @@ const hasContact = hasTelegram || hasEmail;
                 aria-label={item.alt}
               />
             ) : (
-              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+              <img src={item.src} alt={item.alt} width="1280" height="800" />
             )}
             <figcaption>{item.caption}</figcaption>
           </figure>

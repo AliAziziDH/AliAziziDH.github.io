@@ -61,8 +61,6 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
           class="showcase-media"
           src={data.media.src}
           alt={data.media.alt}
-          loading="lazy"
-          decoding="async"
           width="800"
           height="500"
         />
@@ -70,19 +68,18 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
     </a>
   )}
 
-  <div class="project-header">
-    <h3 class="project-title">
-      <a href={frameHref} rel={isExternalFrame ? 'noopener noreferrer' : undefined}>
-        {data.title}
-      </a>
-    </h3>
-    <div class="project-meta">
-      <span class:list={['badge', isLiveStatus && 'badge--live']}>
-        {statusLabels[data.status]}
-      </span>
-      {data.keyMetric && <span>{data.keyMetric}</span>}
-    </div>
+  <div class="project-meta" style="margin-bottom: 0.45rem;">
+    <span class:list={['badge', isLiveStatus && 'badge--live']}>
+      {statusLabels[data.status]}
+    </span>
+    {data.keyMetric && <span>{data.keyMetric}</span>}
   </div>
+
+  <h3 class="project-title" style="margin-bottom: 0.45rem;">
+    <a href={frameHref} rel={isExternalFrame ? 'noopener noreferrer' : undefined}>
+      {data.title}
+    </a>
+  </h3>
 
   <p class="project-summary">{data.summary}</p>
 

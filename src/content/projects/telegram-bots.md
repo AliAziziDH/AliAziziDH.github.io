@@ -18,10 +18,10 @@ stack:
   - Docker
 keyMetric: "Delivered build (~900k audience)"
 media:
-  src: "/images/telegram-bots-cover.png"
-  alt: "Architecture schematic of isolated per-channel Telegram subscription bot, invite-link access control, and Persian RTL admin workflow."
+  src: "/images/telegram-bots/dashboard.png"
+  alt: "Persian RTL admin dashboard demo for custom Telegram subscription bots showing synthetic KPI tiles and payment feed."
   kind: "image"
-  pendingAliAsset: true
+  pendingAliAsset: false
 links:
   product: "/telegram-bots/"
 ogTitle: "Telegram Subscription Systems — Engineering Proof"
