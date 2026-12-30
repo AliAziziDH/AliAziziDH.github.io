@@ -6,8 +6,7 @@ world: "tools"
 actionVerb: "Inspect Code"
 status: "maintained"
 audience: "hub"
-featured: true
-featuredOrder: 4
+featured: false
 hasCaseStudy: true
 year: 2026
 lastUpdated: 2026-09-02
