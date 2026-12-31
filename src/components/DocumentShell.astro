@@ -4,8 +4,19 @@ import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
+import ibmPlexSans400Woff2 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import ibmPlexSans500Woff2 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url';
+import ibmPlexSans600Woff2 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import ibmPlexMono400Woff2 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
+
+const preloadedFonts = [
+  ibmPlexSans400Woff2,
+  ibmPlexSans500Woff2,
+  ibmPlexSans600Woff2,
+  ibmPlexMono400Woff2,
+];
 
 export interface Props {
   /** Strictly enforces which isolated surface shell rendered this document. */
@@ -53,6 +64,11 @@ const ogImageUrl = new URL(ogImage, Astro.site).toString();
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
+    {
+      preloadedFonts.map((fontHref) => (
+        <link rel="preload" href={fontHref} as="font" type="font/woff2" crossorigin />
+      ))
+    }
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />

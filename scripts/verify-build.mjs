@@ -218,6 +218,30 @@ for (const file of htmlFiles) {
       }
     }
   }
+
+  for (const styleLink of root.querySelectorAll('link[rel="stylesheet"]')) {
+    const href = styleLink.getAttribute('href') || '';
+    fail(`${route}: unexpected external stylesheet <link rel="stylesheet"> (${href || 'missing href'})`);
+  }
+
+  const preloadLinks = root.querySelectorAll('link[rel="preload"]');
+  if (preloadLinks.length === 0) {
+    fail(`${route}: expected <link rel="preload"> font hints in <head>, found none`);
+  }
+  for (const preloadEl of preloadLinks) {
+    const href = preloadEl.getAttribute('href') || '';
+    if (!href.startsWith('/')) {
+      fail(`${route}: preload link must use a root-relative href, got "${href}"`);
+    } else {
+      const diskPath = path.join(DIST_DIR, href);
+      if (!fs.existsSync(diskPath)) {
+        fail(`${route}: missing preloaded asset in dist: ${href}`);
+      }
+    }
+    if (!preloadEl.hasAttribute('crossorigin')) {
+      fail(`${route}: preload link missing crossorigin attribute: ${href}`);
+    }
+  }
 }
 
 // 1b. Verify required webmanifest icons exist in dist
