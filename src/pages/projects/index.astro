@@ -68,15 +68,15 @@ const populatedWorlds = worlds
     </p>
   </header>
 
-  {populatedWorlds.map((world) => (
+  {populatedWorlds.map((world, worldIndex) => (
     <section id={world.id} class="section" aria-labelledby={`heading-${world.id}`}>
       <p class="eyebrow">{world.eyebrow}</p>
       <h2 id={`heading-${world.id}`}>{world.label}</h2>
       <p class="muted" style="margin-bottom: 1.5rem;">{world.blurb}</p>
 
       <ul class="showcase-grid">
-        {world.items.map((project) => (
-          <ProjectCard project={project} />
+        {world.items.map((project, cardIndex) => (
+          <ProjectCard project={project} priority={worldIndex === 0 && cardIndex < 2} />
         ))}
       </ul>
     </section>

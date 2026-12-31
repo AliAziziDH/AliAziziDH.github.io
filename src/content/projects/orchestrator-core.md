@@ -37,7 +37,7 @@ ogImage: "/og/orchestrator-core.png"
 Multi-competition and multi-experiment ML workflows quickly accumulate duplicated scripts for tracking runs, tuning ensemble weights, computing uncertainty intervals, and guarding human-in-the-loop checkpoints. `orchestrator_core` (published in `ml-orchestrator-hub`) consolidates those recurring primitives into one typed, tested Python package (`1,648` lines across 24 modules).
 
 <figure>
-  <img src="/images/orchestrator-core-arch.png" alt="Architecture diagram of orchestrator_core modules and CI pipeline" width="1200" height="750" />
+  <img src="/images/orchestrator-core-arch.png" alt="Architecture diagram of orchestrator_core modules and CI pipeline" width="1200" height="750" loading="lazy" decoding="async" />
   <figcaption>Core module layout across numerical optimization, uncertainty calibration, persistence, and HITL governance.</figcaption>
 </figure>
 

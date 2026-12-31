@@ -77,6 +77,9 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
               alt={featuredBotScreen.alt}
               width={featuredBotScreen.width}
               height={featuredBotScreen.height}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           </a>
           <figcaption class="bot-flow-featured-body">
@@ -116,6 +119,8 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                     alt={item.alt}
                     width={item.width}
                     height={item.height}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </a>
                 <figcaption class="bot-flow-caption">
@@ -159,7 +164,7 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                 aria-label={item.alt}
               />
             ) : (
-              <img src={item.src} alt={item.alt} width="1280" height="800" />
+              <img src={item.src} alt={item.alt} width="1280" height="800" loading="lazy" decoding="async" />
             )}
             <figcaption>{item.caption}</figcaption>
           </figure>
