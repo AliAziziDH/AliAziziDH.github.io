@@ -1,7 +1,13 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import FounderBlock from '../../components/FounderBlock.astro';
-import { CONTACT, TELEGRAM_BOT_FLOW_MEDIA, TELEGRAM_BOTS_MEDIA } from '../../data/contact';
+import {
+  CONTACT,
+  TELEGRAM_BOT_FLOW_MEDIA,
+  TELEGRAM_BOTS_MEDIA,
+  buildTelegramBotsEmailHref,
+  buildTelegramBotsTelegramHref,
+} from '../../data/contact';
 
 const hasTelegram = Boolean(CONTACT.telegramHandle);
 const hasEmail = Boolean(CONTACT.productEmail);
@@ -37,14 +43,14 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
         {hasTelegram && CONTACT.telegramHandle && (
           <a
             class="cta-button"
-            href={`https://t.me/${CONTACT.telegramHandle}`}
+            href={buildTelegramBotsTelegramHref(CONTACT.telegramHandle, 'hero')}
             rel="noopener noreferrer"
           >
             Message on Telegram &rarr;
           </a>
         )}
         {hasEmail && CONTACT.productEmail && (
-          <a class="cta-secondary" href={`mailto:${CONTACT.productEmail}`}>
+          <a class="cta-secondary" href={buildTelegramBotsEmailHref(CONTACT.productEmail, 'hero')}>
             Email technical inquiry
           </a>
         )}
@@ -262,14 +268,19 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
       <ul class="link-bar">
         {hasTelegram && CONTACT.telegramHandle && (
           <li>
-            <a href={`https://t.me/${CONTACT.telegramHandle}`} rel="noopener noreferrer">
+            <a
+              href={buildTelegramBotsTelegramHref(CONTACT.telegramHandle, 'bottom')}
+              rel="noopener noreferrer"
+            >
               Telegram (@{CONTACT.telegramHandle})
             </a>
           </li>
         )}
         {hasEmail && CONTACT.productEmail && (
           <li>
-            <a href={`mailto:${CONTACT.productEmail}`}>{CONTACT.productEmail}</a>
+            <a href={buildTelegramBotsEmailHref(CONTACT.productEmail, 'bottom')}>
+              {CONTACT.productEmail}
+            </a>
           </li>
         )}
       </ul>
