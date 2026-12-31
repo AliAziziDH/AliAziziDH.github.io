@@ -59,8 +59,8 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
       <p class="muted" style="margin-bottom: 1.5rem;">
         Captured from the live ALPHA AI Telegram bot with client permission: first, a real live
         scalp alert delivered to active subscribers, followed by the 4-step onboarding, free demo,
-        and public Silver &amp; Gold plan flow as presented in Telegram. Click any screen to view
-        full resolution.
+        and public Silver &amp; Gold plan flow as presented in Telegram. Select any screen to open
+        the full-resolution image in a new tab.
       </p>
 
       {featuredBotScreen && (
@@ -70,7 +70,6 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
             href={featuredBotScreen.src}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Open full-size screenshot: ${featuredBotScreen.title}`}
           >
             <img
               src={featuredBotScreen.src}
@@ -78,6 +77,7 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
               width={featuredBotScreen.width}
               height={featuredBotScreen.height}
             />
+            <span class="sr-only"> (opens full-size screenshot in a new tab)</span>
           </a>
           <figcaption class="bot-flow-featured-body">
             <span class="badge badge--live" style="align-self: flex-start; margin-bottom: 0.75rem;">
@@ -109,7 +109,6 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                   href={item.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open full-size screenshot: ${item.title}`}
                 >
                   <img
                     src={item.src}
@@ -117,6 +116,7 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                     width={item.width}
                     height={item.height}
                   />
+                  <span class="sr-only"> (opens full-size screenshot in a new tab)</span>
                 </a>
                 <figcaption class="bot-flow-caption">
                   <span class="bot-flow-label">
