@@ -1,7 +1,6 @@
 ---
 title: "Organ Allocation Offer Audit"
 summary: "Leakage audit of kidney offer modeling: deconstructed a 99.3% accuracy claim to a 12.01% Bayes cap with synthetic fixtures."
-category: "optimization"
 world: "optimization-now"
 actionVerb: "Inspect Code"
 status: "research"

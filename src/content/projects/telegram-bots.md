@@ -1,7 +1,6 @@
 ---
 title: "Custom Telegram Subscription Systems"
 summary: "Per-channel Telegram subscription automation with invite-link access control, verification, and RTL admin tooling — built for ALPHA AI (~900k audience)."
-category: "commercial-bot"
 world: "bots-systems"
 actionVerb: "View Product"
 status: "active"

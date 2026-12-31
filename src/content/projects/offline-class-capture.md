@@ -1,7 +1,6 @@
 ---
 title: "Offline Class Capture"
 summary: "Zero-driver macOS CoreAudio Tap (~1% CPU, ~22 MB/90 min) streaming into offline TinyASR Markdown at 65–103× realtime on M3."
-category: "app"
 world: "tools"
 actionVerb: "Explore Build"
 status: "active"
