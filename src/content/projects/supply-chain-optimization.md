@@ -1,7 +1,6 @@
 ---
 title: "Supply Chain Demand & Inventory Optimizer"
 summary: "Prophet 30-day demand forecasting, normal-distribution safety stock and reorder-point optimization, and an interactive Streamlit dashboard."
-category: "optimization"
 world: "optimization-now"
 actionVerb: "Inspect Code"
 status: "research"

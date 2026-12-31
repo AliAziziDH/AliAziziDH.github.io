@@ -32,14 +32,6 @@ const projects = defineCollection({
     .object({
       title: z.string().min(3).max(72),
       summary: z.string().min(20).max(160),
-      category: z.enum([
-        'optimization',
-        'rl-env',
-        'library',
-        'game',
-        'app',
-        'commercial-bot',
-      ]),
       /** Visitor interest world used on the visual-first homepage and /projects/ groupings. */
       world: z.enum(['bots-systems', 'optimization-now', 'games', 'tools']),
       actionVerb: z.enum([

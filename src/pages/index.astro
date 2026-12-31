@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import HubLayout from '../layouts/HubLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { CONTACT } from '../data/contact';
+import { CONTACT, buildHubEmailHref } from '../data/contact';
 
 const allProjects = await getCollection('projects');
 const featuredProjects = allProjects
@@ -43,7 +43,7 @@ const personJsonLd = {
     <ul class="link-bar" aria-label="Verified profiles">
       {CONTACT.hubEmail && (
         <li>
-          <a href={`mailto:${CONTACT.hubEmail}`}>{CONTACT.hubEmail}</a>
+          <a href={buildHubEmailHref(CONTACT.hubEmail, 'hero')}>{CONTACT.hubEmail}</a>
         </li>
       )}
       <li>
@@ -169,8 +169,8 @@ const personJsonLd = {
     </div>
 
     <ul class="showcase-grid">
-      {featuredProjects.map((project) => (
-        <ProjectCard project={project} />
+      {featuredProjects.map((project, index) => (
+        <ProjectCard project={project} priority={index < 2} />
       ))}
     </ul>
   </section>
@@ -186,7 +186,7 @@ const personJsonLd = {
       </p>
       <div class="project-actions">
         {CONTACT.hubEmail && (
-          <a class="cta-button" href={`mailto:${CONTACT.hubEmail}`}>
+          <a class="cta-button" href={buildHubEmailHref(CONTACT.hubEmail, 'talk')}>
             Start a conversation &rarr;
           </a>
         )}

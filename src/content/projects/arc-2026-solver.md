@@ -1,7 +1,6 @@
 ---
 title: "ARC-AGI Neuro-Symbolic Solver"
 summary: "Hybrid ARC-AGI solver pairing a 15-primitive DSL, 5 macros, beam search with tobytes memoization, and a Qwen2.5-Coder-7B 4-bit LLM lifeline."
-category: "optimization"
 world: "optimization-now"
 actionVerb: "Inspect Code"
 status: "research"

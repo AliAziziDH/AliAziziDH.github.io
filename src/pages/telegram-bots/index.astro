@@ -1,7 +1,13 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import FounderBlock from '../../components/FounderBlock.astro';
-import { CONTACT, TELEGRAM_BOT_FLOW_MEDIA, TELEGRAM_BOTS_MEDIA } from '../../data/contact';
+import {
+  CONTACT,
+  TELEGRAM_BOT_FLOW_MEDIA,
+  TELEGRAM_BOTS_MEDIA,
+  buildTelegramBotsEmailHref,
+  buildTelegramBotsTelegramHref,
+} from '../../data/contact';
 
 const hasTelegram = Boolean(CONTACT.telegramHandle);
 const hasEmail = Boolean(CONTACT.productEmail);
@@ -37,14 +43,14 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
         {hasTelegram && CONTACT.telegramHandle && (
           <a
             class="cta-button"
-            href={`https://t.me/${CONTACT.telegramHandle}`}
+            href={buildTelegramBotsTelegramHref(CONTACT.telegramHandle, 'hero')}
             rel="noopener noreferrer"
           >
             Message on Telegram &rarr;
           </a>
         )}
         {hasEmail && CONTACT.productEmail && (
-          <a class="cta-secondary" href={`mailto:${CONTACT.productEmail}`}>
+          <a class="cta-secondary" href={buildTelegramBotsEmailHref(CONTACT.productEmail, 'hero')}>
             Email technical inquiry
           </a>
         )}
@@ -59,8 +65,8 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
       <p class="muted" style="margin-bottom: 1.5rem;">
         Captured from the live ALPHA AI Telegram bot with client permission: first, a real live
         scalp alert delivered to active subscribers, followed by the 4-step onboarding, free demo,
-        and public Silver &amp; Gold plan flow as presented in Telegram. Click any screen to view
-        full resolution.
+        and public Silver &amp; Gold plan flow as presented in Telegram. Select any screen to open
+        the full-resolution image in a new tab.
       </p>
 
       {featuredBotScreen && (
@@ -70,14 +76,17 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
             href={featuredBotScreen.src}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Open full-size screenshot: ${featuredBotScreen.title} (opens in new tab)`}
           >
             <img
               src={featuredBotScreen.src}
               alt={featuredBotScreen.alt}
               width={featuredBotScreen.width}
               height={featuredBotScreen.height}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
+            <span class="sr-only"> (opens full-size screenshot in a new tab)</span>
           </a>
           <figcaption class="bot-flow-featured-body">
             <span class="badge badge--live" style="align-self: flex-start; margin-bottom: 0.75rem;">
@@ -109,14 +118,16 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                   href={item.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open full-size screenshot: ${item.title} (opens in new tab)`}
                 >
                   <img
                     src={item.src}
                     alt={item.alt}
                     width={item.width}
                     height={item.height}
+                    loading="lazy"
+                    decoding="async"
                   />
+                  <span class="sr-only"> (opens full-size screenshot in a new tab)</span>
                 </a>
                 <figcaption class="bot-flow-caption">
                   <span class="bot-flow-label">
@@ -145,7 +156,6 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
           published pricing.
         </p>
       </div>
-      <p class="muted">Click any screen to view full resolution.</p>
       <div class="gallery-grid">
         {TELEGRAM_BOTS_MEDIA.map((item) => (
           <figure class="gallery-item">
@@ -165,9 +175,9 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                 href={item.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open full-size screenshot: ${item.caption.split(':')[0]} (opens in new tab)`}
               >
-                <img src={item.src} alt={item.alt} width="1280" height="800" />
+                <img src={item.src} alt={item.alt} width="1280" height="800" loading="lazy" decoding="async" />
+                <span class="sr-only"> (opens full-size screenshot in a new tab)</span>
               </a>
             )}
             <figcaption>{item.caption}</figcaption>
@@ -271,14 +281,19 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
       <ul class="link-bar">
         {hasTelegram && CONTACT.telegramHandle && (
           <li>
-            <a href={`https://t.me/${CONTACT.telegramHandle}`} rel="noopener noreferrer">
+            <a
+              href={buildTelegramBotsTelegramHref(CONTACT.telegramHandle, 'bottom')}
+              rel="noopener noreferrer"
+            >
               Telegram (@{CONTACT.telegramHandle})
             </a>
           </li>
         )}
         {hasEmail && CONTACT.productEmail && (
           <li>
-            <a href={`mailto:${CONTACT.productEmail}`}>{CONTACT.productEmail}</a>
+            <a href={buildTelegramBotsEmailHref(CONTACT.productEmail, 'bottom')}>
+              {CONTACT.productEmail}
+            </a>
           </li>
         )}
       </ul>
