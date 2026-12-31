@@ -944,3 +944,23 @@ th {
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
 }
+
+.footer-links a,
+.section-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  min-width: 1.5rem;
+}
+
+@media (pointer: coarse) {
+  .footer-links {
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .footer-links a,
+  .section-head a {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
