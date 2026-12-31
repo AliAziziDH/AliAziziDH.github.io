@@ -124,7 +124,7 @@ export function buildHubEmailHref(email: string, placement: HubEmailPlacement): 
 export const TELEGRAM_BOT_FLOW_MEDIA: BotFlowScreen[] = [
   {
     step: 'LIVE OUTPUT',
-    src: '/images/telegram-bots/bot-flow/00-scalp-alert.png',
+    src: '/images/telegram-bots/bot-flow/00-scalp-alert.webp',
     alt: 'Live ALPHA AI Telegram scalp alert for SUI-USDT showing a 15-minute candlestick chart with volume and RSI(14), structured entry zone, risk rating, score, and a direct Toobit chart button.',
     title: 'Live scalp alert with chart',
     caption:

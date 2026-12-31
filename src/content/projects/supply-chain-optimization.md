@@ -16,7 +16,7 @@ stack:
   - Streamlit
 keyMetric: "30-day forecast · 90–99% service levels"
 media:
-  src: "/images/supply-chain-dashboard.png"
+  src: "/images/supply-chain-dashboard.webp"
   alt: "Streamlit dashboard showing historical retail sales, 30-day Prophet forecast, and interactive lead-time and service-level reorder point sliders."
   kind: "image"
   fit: "contain"

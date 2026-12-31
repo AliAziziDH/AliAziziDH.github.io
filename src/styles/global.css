@@ -166,6 +166,10 @@ main.shell {
 }
 
 @media (max-width: 44rem) {
+  .header-inner > nav {
+    min-width: 0;
+    max-width: 100%;
+  }
   .nav-list--scroll {
     flex-wrap: nowrap;
     overflow-x: auto;
