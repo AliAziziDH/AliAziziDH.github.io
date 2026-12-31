@@ -144,6 +144,32 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
     </section>
   )}
 
+
+  {hasContact && (
+    <div class="talk-strip" style="margin-top: 2rem;">
+      <p>
+        <strong>Running a paid channel?</strong> This exact flow — demo, plan selection, payment
+        verification, invite-link access — is built per channel, around your own workflow.
+      </p>
+      <div class="project-actions" style="margin-top: 1rem;">
+        {hasTelegram && CONTACT.telegramHandle && (
+          <a
+            class="cta-button"
+            href={buildTelegramBotsTelegramHref(CONTACT.telegramHandle, 'flow')}
+            rel="noopener noreferrer"
+          >
+            Message on Telegram &rarr;
+          </a>
+        )}
+        {hasEmail && CONTACT.productEmail && (
+          <a class="cta-secondary" href={buildTelegramBotsEmailHref(CONTACT.productEmail, 'flow')}>
+            Email technical inquiry
+          </a>
+        )}
+      </div>
+    </div>
+  )}
+
   {TELEGRAM_BOTS_MEDIA.length > 0 && (
     <section id="walkthrough" class="section" aria-labelledby="walkthrough-heading">
       <p class="eyebrow">Visual Proof &middot; Persian RTL Admin Panel</p>
@@ -177,6 +203,32 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
         ))}
       </div>
     </section>
+  )}
+
+
+  {hasContact && (
+    <div class="talk-strip" style="margin-top: 2rem;">
+      <p>
+        <strong>Want this panel for your channel?</strong> Plans, members, expiry sweeps and bot
+        settings in one Persian RTL admin — scoped to your channel, not a shared SaaS.
+      </p>
+      <div class="project-actions" style="margin-top: 1rem;">
+        {hasTelegram && CONTACT.telegramHandle && (
+          <a
+            class="cta-button"
+            href={buildTelegramBotsTelegramHref(CONTACT.telegramHandle, 'panel')}
+            rel="noopener noreferrer"
+          >
+            Message on Telegram &rarr;
+          </a>
+        )}
+        {hasEmail && CONTACT.productEmail && (
+          <a class="cta-secondary" href={buildTelegramBotsEmailHref(CONTACT.productEmail, 'panel')}>
+            Email technical inquiry
+          </a>
+        )}
+      </div>
+    </div>
   )}
 
   <section id="architecture" class="section" aria-labelledby="arch-heading">

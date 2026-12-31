@@ -43,11 +43,13 @@ export const CONTACT: ContactConfig = {
   kaggle: 'https://www.kaggle.com/aliazizi1',
 };
 
-export type TelegramBotsPlacement = 'hero' | 'bottom';
+export type TelegramBotsPlacement = 'hero' | 'flow' | 'panel' | 'bottom';
 export type HubEmailPlacement = 'hero' | 'talk' | 'footer';
 
 const TELEGRAM_BOTS_TAGS: Record<TelegramBotsPlacement, string> = {
   hero: '[TB-Hero]',
+  flow: '[TB-Flow]',
+  panel: '[TB-Panel]',
   bottom: '[TB-Bottom]',
 };
 
