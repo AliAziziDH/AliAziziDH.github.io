@@ -165,6 +165,18 @@ main.shell {
   align-items: center;
 }
 
+@media (max-width: 44rem) {
+  .nav-list--scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .nav-list--scroll::-webkit-scrollbar { display: none; }
+  .nav-list--scroll li { flex: none; }
+}
+
 .nav-link:hover,
 .nav-link[aria-current='page'] {
   color: var(--ink);
