@@ -546,7 +546,10 @@ figcaption,
 }
 
 .showcase-item a.action-primary,
-.showcase-item a.action-secondary {
+.showcase-item a.action-secondary,
+.showcase-item .project-meta,
+.showcase-item .project-summary,
+.showcase-item .project-actions > .mono {
   position: relative;
   z-index: 2;
 }

@@ -130,6 +130,22 @@ for (const file of htmlFiles) {
 
   routeMeta.set(route, { title, description, ogTitle, ogDescription, ogImage, ogSiteName });
 
+  // Header brand-logo home link invariant across all routes
+  const brandLink = root.querySelector('header.site-header a.brand');
+  if (!brandLink || brandLink.getAttribute('href') !== '/') {
+    fail(`${route}: header missing <a class="brand" href="/"> home link`);
+  } else if (!brandLink.querySelector('svg.brand-mark')) {
+    fail(`${route}: header <a class="brand"> missing svg.brand-mark logo`);
+  }
+
+  // Catch uninterpolated JSX/template braces leaked into aria-label attributes
+  for (const el of root.querySelectorAll('[aria-label]')) {
+    const label = el.getAttribute('aria-label') || '';
+    if (/\{[A-Za-z0-9_$.]+\}/.test(label)) {
+      fail(`${route}: uninterpolated template expression in aria-label ("${label}")`);
+    }
+  }
+
   // Zero placeholder check on visible text
   const bodyText = root.querySelector('body')?.text || '';
   const phMatch = bodyText.match(placeholderRegex);
