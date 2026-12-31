@@ -176,10 +176,6 @@ main.shell {
   text-underline-offset: 0.35em;
 }
 
-.nav-link--quiet {
-  color: var(--mute);
-}
-
 /* Typography & Prose */
 h1,
 h2,
@@ -461,15 +457,6 @@ figcaption,
   .prose figure img {
     filter: brightness(0.82) contrast(1.05);
   }
-}
-
-.project-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
-  margin-bottom: var(--space-2);
 }
 
 .project-title {
