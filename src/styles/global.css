@@ -407,6 +407,8 @@ figcaption,
 }
 
 .showcase-item {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--hair);
@@ -425,9 +427,15 @@ figcaption,
   transition: border-color var(--transition-fast);
 }
 
-.showcase-frame:hover {
+.showcase-item:has(.project-title a:hover) .showcase-frame {
   border-color: var(--accent-text);
   opacity: 1;
+}
+
+.showcase-item:has(.project-title a:focus-visible) .showcase-frame {
+  border-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .showcase-media {
@@ -448,7 +456,7 @@ figcaption,
   background-color: #ffffff;
 }
 
-.showcase-frame:hover .showcase-media {
+.showcase-item:has(.project-title a:hover) .showcase-media {
   transform: scale(1.02);
 }
 
@@ -468,6 +476,13 @@ figcaption,
 .project-title a {
   color: var(--ink);
   text-decoration: none;
+}
+
+.showcase-item .project-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .project-title a:hover {
@@ -528,6 +543,32 @@ figcaption,
   display: inline-flex;
   align-items: center;
   min-height: 1.75rem;
+}
+
+.showcase-item a.action-primary,
+.showcase-item a.action-secondary {
+  position: relative;
+  z-index: 2;
+}
+
+.showcase-item span.action-primary {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: opacity var(--transition-fast);
+}
+
+.showcase-item span.action-secondary {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: opacity var(--transition-fast);
+}
+
+.showcase-item:has(.project-title a:hover) span.action-primary,
+.showcase-item:has(.project-title a:hover) span.action-secondary {
+  opacity: 0.84;
 }
 
 /* Conversation / Building Now Strip */

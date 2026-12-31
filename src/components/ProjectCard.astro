@@ -31,16 +31,15 @@ const isExternalPrimary = primaryHref.startsWith('http');
 const caseStudyHref = data.hasCaseStudy ? `/projects/${id}/` : null;
 const frameHref = caseStudyHref ?? primaryHref;
 const isExternalFrame = frameHref.startsWith('http');
+const hasDistinctPrimary = primaryHref !== frameHref;
+const hasDistinctCaseStudy = Boolean(caseStudyHref && caseStudyHref !== frameHref);
+const showCaseStudyCue = Boolean(caseStudyHref && caseStudyHref !== primaryHref);
 const isLiveStatus = data.status === 'building' || data.status === 'active';
 ---
 
 <li class="showcase-item" data-featured={data.featured ? 'true' : 'false'}>
   {data.media && (
-    <a
-      class="showcase-frame"
-      href={frameHref}
-      rel={isExternalFrame ? 'noopener noreferrer' : undefined}
-    >
+    <div class="showcase-frame">
       {data.media.kind === 'video' ? (
         <video
           class="showcase-media"
@@ -68,7 +67,7 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
           fetchpriority={priority ? 'high' : undefined}
         />
       )}
-    </a>
+    </div>
   )}
 
   <div class="project-meta" style="margin-bottom: 0.45rem;">
@@ -87,18 +86,30 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
   <p class="project-summary">{data.summary}</p>
 
   <div class="project-actions">
-    <a
-      class="action-primary"
-      href={primaryHref}
-      rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
-    >
-      {data.actionVerb} &rarr;
-    </a>
-
-    {caseStudyHref && caseStudyHref !== primaryHref && (
-      <a class="action-secondary" href={caseStudyHref}>
-        Deep Dive
+    {hasDistinctPrimary ? (
+      <a
+        class="action-primary"
+        href={primaryHref}
+        rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
+      >
+        {data.actionVerb}<span class="sr-only"> for {data.title}</span><span aria-hidden="true">&nbsp;&rarr;</span>
       </a>
+    ) : (
+      <span class="action-primary" aria-hidden="true">
+        {data.actionVerb} &rarr;
+      </span>
+    )}
+
+    {showCaseStudyCue && (
+      hasDistinctCaseStudy ? (
+        <a class="action-secondary" href={caseStudyHref!}>
+          Deep Dive<span class="sr-only"> for {data.title}</span>
+        </a>
+      ) : (
+        <span class="action-secondary" aria-hidden="true">
+          Deep Dive
+        </span>
+      )
     )}
 
     <span class="mono muted">{data.stack.slice(0, 3).join(' · ')}</span>
