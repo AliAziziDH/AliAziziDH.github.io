@@ -70,7 +70,7 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
             href={featuredBotScreen.src}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Open full-size screenshot: ${featuredBotScreen.title}`}
+            aria-label={`Open full-size screenshot: ${featuredBotScreen.title} (opens in new tab)`}
           >
             <img
               src={featuredBotScreen.src}
@@ -109,7 +109,7 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                   href={item.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open full-size screenshot: ${item.title}`}
+                  aria-label={`Open full-size screenshot: ${item.title} (opens in new tab)`}
                 >
                   <img
                     src={item.src}
@@ -145,6 +145,7 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
           published pricing.
         </p>
       </div>
+      <p class="muted">Click any screen to view full resolution.</p>
       <div class="gallery-grid">
         {TELEGRAM_BOTS_MEDIA.map((item) => (
           <figure class="gallery-item">
@@ -159,7 +160,15 @@ const botFlowSteps = TELEGRAM_BOT_FLOW_MEDIA.filter((item) => !item.featured);
                 aria-label={item.alt}
               />
             ) : (
-              <img src={item.src} alt={item.alt} width="1280" height="800" />
+              <a
+                class="gallery-frame"
+                href={item.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open full-size screenshot: ${item.caption.split(':')[0]} (opens in new tab)`}
+              >
+                <img src={item.src} alt={item.alt} width="1280" height="800" />
+              </a>
             )}
             <figcaption>{item.caption}</figcaption>
           </figure>
