@@ -1,7 +1,6 @@
 ---
 title: "Organ Allocation Offer Audit"
 summary: "Leakage audit of kidney offer modeling: deconstructed a 99.3% accuracy claim to a 12.01% Bayes cap with synthetic fixtures."
-category: "optimization"
 world: "optimization-now"
 actionVerb: "Inspect Code"
 status: "research"
@@ -46,7 +45,7 @@ An earlier kidney transplantation offer modeling script (`Transplantation_Model_
 Auditing the private UNOS/OPTN extracts offline (`ki_offers.csv`: `N = 59,970`, 242 donors; `KI Outcome`: `N = 8,348`, 992 donors — strictly excluded from version control) showed why ~99.3% cannot survive leakage-free evaluation:
 
 <figure>
-  <img src="/images/transplantation/leakage_waterfall.png" alt="Leakage waterfall chart showing accuracy drop from memorized aliases to clean donor-disjoint evaluation" width="1200" height="675" />
+  <img src="/images/transplantation/leakage_waterfall.png" alt="Leakage waterfall chart showing accuracy drop from memorized aliases to clean donor-disjoint evaluation" width="1200" height="675" loading="lazy" decoding="async" />
   <figcaption>Deconstruction of the 99.3% accuracy claim across leakage removal and donor-disjoint splitting.</figcaption>
 </figure>
 
@@ -57,7 +56,7 @@ Auditing the private UNOS/OPTN extracts offline (`ki_offers.csv`: `N = 59,970`, 
 5. **Theoretical identifiability ceiling (`Hospital with Offers` in `KI Outcome`):** 65 of 67 non-ID columns are invariant per donor (`1,003` unique feature vectors across `8,348` rows), capping exact Bayes-optimal accuracy at **12.01%**.
 
 <figure>
-  <img src="/images/transplantation/leakage_channels_summary.png" alt="Summary of single-column target purity and donor overlap across splits" width="1200" height="675" />
+  <img src="/images/transplantation/leakage_channels_summary.png" alt="Summary of single-column target purity and donor overlap across splits" width="1200" height="675" loading="lazy" decoding="async" />
   <figcaption>Primary leakage channels, single-column purity scores, and train/test donor overlap.</figcaption>
 </figure>
 
@@ -72,7 +71,7 @@ Auditing the private UNOS/OPTN extracts offline (`ki_offers.csv`: `N = 59,970`, 
 | `Offer Accepted` (`ki_offers`, N = 59,970) | Random split, 35 pre-decision cols | 99.37% | 99.35% | 58.54% (`Yes` F1 = 0.25) |
 
 <figure>
-  <img src="/images/transplantation/base_rate_illusion.png" alt="Base-rate illusion comparing 99.35% model accuracy against 99.37% trivial always-No baseline" width="1200" height="675" />
+  <img src="/images/transplantation/base_rate_illusion.png" alt="Base-rate illusion comparing 99.35% model accuracy against 99.37% trivial always-No baseline" width="1200" height="675" loading="lazy" decoding="async" />
   <figcaption>Base-rate illusion on Offer Accepted: raw accuracy hides minority-class collapse.</figcaption>
 </figure>
 

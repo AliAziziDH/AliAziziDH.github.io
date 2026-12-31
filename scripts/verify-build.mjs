@@ -61,6 +61,11 @@ if (fs.existsSync(astroDir)) {
 
 const routeMeta = new Map();
 const placeholderRegex = /\b(TODO|TBD|coming soon|under construction|lorem ipsum|placeholder)\b/i;
+const MAX_EAGER_IMAGES_BY_ROUTE = {
+  '/': 2,
+  '/projects/': 2,
+  '/telegram-bots/': 1,
+};
 
 for (const file of htmlFiles) {
   const route = routeFromHtml(file);
@@ -166,6 +171,28 @@ for (const file of htmlFiles) {
     }
   }
 
+  const eagerImages = [];
+  for (const img of root.querySelectorAll('img')) {
+    const src = img.getAttribute('src') || '<missing src>';
+    const loading = img.getAttribute('loading');
+    const decoding = img.getAttribute('decoding');
+    if (loading !== 'eager' && loading !== 'lazy') {
+      fail(`${route}: <img> missing valid loading attribute ("eager" or "lazy") for ${src} (got "${loading ?? ''}")`);
+    }
+    if (decoding !== 'async') {
+      fail(`${route}: <img> missing decoding="async" for ${src} (got "${decoding ?? ''}")`);
+    }
+    if (loading === 'eager') {
+      eagerImages.push(src);
+    }
+  }
+  const maxEagerImages = MAX_EAGER_IMAGES_BY_ROUTE[route] ?? 0;
+  if (eagerImages.length > maxEagerImages) {
+    fail(
+      `${route}: eager image cap exceeded (${eagerImages.length} > ${maxEagerImages}): ${eagerImages.join(', ')}`
+    );
+  }
+
   for (const linkEl of root.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')) {
     const href = linkEl.getAttribute('href') || '';
     if (href.startsWith('/')) {
@@ -257,6 +284,25 @@ if (fs.existsSync(prodHtmlPath)) {
   const triggerMatch = prodBodyText.match(commercialTrigger);
   if (triggerMatch) {
     fail(`/telegram-bots/ contains disallowed transactional trigger on github.io: "${triggerMatch[0]}"`);
+  }
+
+  // Accessibility regression checks for .phone-frame screenshot links
+  const phoneFrameLinks = prodRoot.querySelectorAll('a.phone-frame');
+  if (phoneFrameLinks.length === 0) {
+    fail('/telegram-bots/ expected .phone-frame screenshot anchors, found 0');
+  }
+  for (const link of phoneFrameLinks) {
+    const href = link.getAttribute('href') || '(missing href)';
+    const img = link.querySelector('img');
+    if (img && link.hasAttribute('aria-label')) {
+      fail(`/telegram-bots/ .phone-frame anchor (${href}) sets aria-label over child <img>, masking its alt text`);
+    }
+    if (img && !(img.getAttribute('alt') || '').trim()) {
+      fail(`/telegram-bots/ .phone-frame anchor (${href}) contains <img> with empty alt text`);
+    }
+    if (link.getAttribute('target') === '_blank' && !/new tab/i.test(link.text)) {
+      fail(`/telegram-bots/ .phone-frame target="_blank" anchor (${href}) is missing new-tab notice text`);
+    }
   }
 }
 

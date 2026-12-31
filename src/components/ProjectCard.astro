@@ -1,20 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { PROJECT_STATUS_LABELS } from '../data/projects';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
+  priority?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, priority = false } = Astro.props;
 const { data, id } = project;
-
-const statusLabels: Record<typeof data.status, string> = {
-  building: 'Building Now',
-  active: 'Active',
-  maintained: 'Maintained',
-  research: 'Research',
-  archived: 'Archived',
-};
 
 function resolvePrimaryHref(): string {
   switch (data.actionVerb) {
@@ -68,6 +62,9 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
           alt={data.media.alt}
           width="800"
           height="500"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={priority ? 'high' : undefined}
         />
       )}
     </div>
@@ -75,7 +72,7 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
 
   <div class="project-meta" style="margin-bottom: 0.45rem;">
     <span class:list={['badge', isLiveStatus && 'badge--live']}>
-      {statusLabels[data.status]}
+      {PROJECT_STATUS_LABELS[data.status]}
     </span>
     {data.keyMetric && <span>{data.keyMetric}</span>}
   </div>

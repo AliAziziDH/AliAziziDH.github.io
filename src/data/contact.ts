@@ -43,6 +43,77 @@ export const CONTACT: ContactConfig = {
   kaggle: 'https://www.kaggle.com/aliazizi1',
 };
 
+export type TelegramBotsPlacement = 'hero' | 'bottom';
+export type HubEmailPlacement = 'hero' | 'talk' | 'footer';
+
+const TELEGRAM_BOTS_TAGS: Record<TelegramBotsPlacement, string> = {
+  hero: '[TB-Hero]',
+  bottom: '[TB-Bottom]',
+};
+
+const HUB_EMAIL_TEMPLATES: Record<HubEmailPlacement, { subject: string; body: string }> = {
+  hero: {
+    subject: '[Hub-Hero] Portfolio inquiry',
+    body: 'Hi Ali,\nTopic (optimization, RL, or custom systems): ',
+  },
+  talk: {
+    subject: '[Hub-Talk] Conversation about systems or research',
+    body: 'Hi Ali,\nWhat I am working on: ',
+  },
+  footer: {
+    subject: '[Hub-Footer] Reaching out',
+    body: 'Hi Ali,\nQuick note on what I am reaching out about: ',
+  },
+};
+
+const TELEGRAM_BOTS_SCOPE_PROMPTS = [
+  '- Channel size: ',
+  '- Gated channel count: ',
+  '- Verification flow: ',
+].join('\n');
+
+/**
+ * Builds a percent-encoded Telegram deep link (`https://t.me/<handle>?text=...`)
+ * using `encodeURIComponent` so spaces encode as `%20` and line breaks as `%0A`.
+ */
+export function buildTelegramUri(handle: string, text: string): string {
+  const cleanHandle = handle.trim().replace(/^@/, '');
+  return `https://t.me/${cleanHandle}?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Builds a percent-encoded `mailto:` URI (`mailto:<email>?subject=...&body=...`)
+ * using `encodeURIComponent` so spaces encode as `%20` and line breaks as `%0A`.
+ */
+export function buildMailtoUri(email: string, subject: string, body: string): string {
+  const cleanEmail = email.trim();
+  return `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function buildTelegramBotsTelegramHref(
+  handle: string,
+  placement: TelegramBotsPlacement,
+): string {
+  const tag = TELEGRAM_BOTS_TAGS[placement];
+  const text = `${tag} Custom Telegram subscription bot inquiry\n${TELEGRAM_BOTS_SCOPE_PROMPTS}`;
+  return buildTelegramUri(handle, text);
+}
+
+export function buildTelegramBotsEmailHref(
+  email: string,
+  placement: TelegramBotsPlacement,
+): string {
+  const tag = TELEGRAM_BOTS_TAGS[placement];
+  const subject = `${tag} Custom Telegram subscription bot inquiry`;
+  const body = `Hi Ali,\n\n${TELEGRAM_BOTS_SCOPE_PROMPTS}`;
+  return buildMailtoUri(email, subject, body);
+}
+
+export function buildHubEmailHref(email: string, placement: HubEmailPlacement): string {
+  const { subject, body } = HUB_EMAIL_TEMPLATES[placement];
+  return buildMailtoUri(email, subject, body);
+}
+
 /**
  * Live subscriber-side screens from the ALPHA AI production bot
  * (shared with client permission): live scalp-alert output first (00),

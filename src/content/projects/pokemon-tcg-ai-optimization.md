@@ -1,7 +1,6 @@
 ---
 title: "Pokémon TCG Strategy Optimizer"
 summary: "Kaggle Strategy Challenge prototype combining a PyTorch policy-value MLP, Bayesian PUCT action scoring, and an Energy Efficiency Ratio synergy matrix."
-category: "optimization"
 world: "optimization-now"
 actionVerb: "Inspect Code"
 status: "research"
