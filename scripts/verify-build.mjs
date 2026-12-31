@@ -302,22 +302,24 @@ if (fs.existsSync(prodHtmlPath)) {
     fail(`/telegram-bots/ contains disallowed transactional trigger on github.io: "${triggerMatch[0]}"`);
   }
 
-  // Accessibility regression checks for .phone-frame screenshot links
-  const phoneFrameLinks = prodRoot.querySelectorAll('a.phone-frame');
-  if (phoneFrameLinks.length === 0) {
-    fail('/telegram-bots/ expected .phone-frame screenshot anchors, found 0');
-  }
-  for (const link of phoneFrameLinks) {
-    const href = link.getAttribute('href') || '(missing href)';
-    const img = link.querySelector('img');
-    if (img && link.hasAttribute('aria-label')) {
-      fail(`/telegram-bots/ .phone-frame anchor (${href}) sets aria-label over child <img>, masking its alt text`);
+  // Accessibility regression checks for .phone-frame and .gallery-frame screenshot links
+  for (const frameClass of ['phone-frame', 'gallery-frame']) {
+    const frameLinks = prodRoot.querySelectorAll(`a.${frameClass}`);
+    if (frameLinks.length === 0) {
+      fail(`/telegram-bots/ expected .${frameClass} screenshot anchors, found 0`);
     }
-    if (img && !(img.getAttribute('alt') || '').trim()) {
-      fail(`/telegram-bots/ .phone-frame anchor (${href}) contains <img> with empty alt text`);
-    }
-    if (link.getAttribute('target') === '_blank' && !/new tab/i.test(link.text)) {
-      fail(`/telegram-bots/ .phone-frame target="_blank" anchor (${href}) is missing new-tab notice text`);
+    for (const link of frameLinks) {
+      const href = link.getAttribute('href') || '(missing href)';
+      const img = link.querySelector('img');
+      if (img && link.hasAttribute('aria-label')) {
+        fail(`/telegram-bots/ .${frameClass} anchor (${href}) sets aria-label over child <img>, masking its alt text`);
+      }
+      if (img && !(img.getAttribute('alt') || '').trim()) {
+        fail(`/telegram-bots/ .${frameClass} anchor (${href}) contains <img> with empty alt text`);
+      }
+      if (link.getAttribute('target') === '_blank' && !/new tab/i.test(link.text)) {
+        fail(`/telegram-bots/ .${frameClass} target="_blank" anchor (${href}) is missing new-tab notice text`);
+      }
     }
   }
 }

@@ -954,6 +954,28 @@ th {
   background-color: var(--surface);
 }
 
+.gallery-frame {
+  position: relative;
+  display: block;
+  border: 1px solid var(--hair);
+  background-color: var(--surface);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.gallery-frame:hover {
+  border-color: var(--accent-text);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.gallery-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+}
+
 .gallery-item figcaption {
   margin-top: var(--space-3);
   font-size: 0.875rem;
