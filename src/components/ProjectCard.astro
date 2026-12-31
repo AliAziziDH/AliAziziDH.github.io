@@ -4,9 +4,10 @@ import { PROJECT_STATUS_LABELS } from '../data/projects';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
+  priority?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, priority = false } = Astro.props;
 const { data, id } = project;
 
 function resolvePrimaryHref(): string {
@@ -62,6 +63,9 @@ const isLiveStatus = data.status === 'building' || data.status === 'active';
           alt={data.media.alt}
           width="800"
           height="500"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={priority ? 'high' : undefined}
         />
       )}
     </a>

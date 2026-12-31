@@ -38,7 +38,7 @@ Recording live technical lectures on macOS usually forces an awkward compromise:
 This local utility solves that in a two-step, **100% offline** pipeline where lecture audio never leaves the Mac: ultra-low-overhead system-audio capture during class, followed by fast native C transcription into AI-ready timestamped Markdown as soon as the session ends.
 
 <figure>
-  <img src="/images/offline-class-capture-arch.png" alt="Three-stage pipeline from CoreAudio Process Tap to streaming TinyASR inference and timestamped Markdown output" width="1200" height="750" />
+  <img src="/images/offline-class-capture-arch.png" alt="Three-stage pipeline from CoreAudio Process Tap to streaming TinyASR inference and timestamped Markdown output" width="1200" height="750" loading="lazy" decoding="async" />
   <figcaption>Two-step offline architecture: native CoreAudio Process Tap capture into streaming float32 PCM inference with zero intermediate WAV files.</figcaption>
 </figure>
 

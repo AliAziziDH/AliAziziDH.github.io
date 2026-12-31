@@ -169,8 +169,8 @@ const personJsonLd = {
     </div>
 
     <ul class="showcase-grid">
-      {featuredProjects.map((project) => (
-        <ProjectCard project={project} />
+      {featuredProjects.map((project, index) => (
+        <ProjectCard project={project} priority={index < 2} />
       ))}
     </ul>
   </section>

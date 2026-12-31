@@ -61,6 +61,11 @@ if (fs.existsSync(astroDir)) {
 
 const routeMeta = new Map();
 const placeholderRegex = /\b(TODO|TBD|coming soon|under construction|lorem ipsum|placeholder)\b/i;
+const MAX_EAGER_IMAGES_BY_ROUTE = {
+  '/': 2,
+  '/projects/': 2,
+  '/telegram-bots/': 1,
+};
 
 for (const file of htmlFiles) {
   const route = routeFromHtml(file);
@@ -164,6 +169,28 @@ for (const file of htmlFiles) {
         fail(`${route}: missing media asset in dist: ${src}`);
       }
     }
+  }
+
+  const eagerImages = [];
+  for (const img of root.querySelectorAll('img')) {
+    const src = img.getAttribute('src') || '<missing src>';
+    const loading = img.getAttribute('loading');
+    const decoding = img.getAttribute('decoding');
+    if (loading !== 'eager' && loading !== 'lazy') {
+      fail(`${route}: <img> missing valid loading attribute ("eager" or "lazy") for ${src} (got "${loading ?? ''}")`);
+    }
+    if (decoding !== 'async') {
+      fail(`${route}: <img> missing decoding="async" for ${src} (got "${decoding ?? ''}")`);
+    }
+    if (loading === 'eager') {
+      eagerImages.push(src);
+    }
+  }
+  const maxEagerImages = MAX_EAGER_IMAGES_BY_ROUTE[route] ?? 0;
+  if (eagerImages.length > maxEagerImages) {
+    fail(
+      `${route}: eager image cap exceeded (${eagerImages.length} > ${maxEagerImages}): ${eagerImages.join(', ')}`
+    );
   }
 
   for (const linkEl of root.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')) {
