@@ -71,6 +71,18 @@ button:focus-visible,
   top: var(--space-4);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .shell {
   width: 100%;
   max-width: 64rem;
@@ -163,10 +175,6 @@ main.shell {
 .nav-link[aria-current='page'] {
   text-decoration: underline;
   text-underline-offset: 0.35em;
-}
-
-.nav-link--quiet {
-  color: var(--mute);
 }
 
 /* Typography & Prose */
@@ -400,6 +408,8 @@ figcaption,
 }
 
 .showcase-item {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--hair);
@@ -418,9 +428,15 @@ figcaption,
   transition: border-color var(--transition-fast);
 }
 
-.showcase-frame:hover {
+.showcase-item:has(.project-title a:hover) .showcase-frame {
   border-color: var(--accent-text);
   opacity: 1;
+}
+
+.showcase-item:has(.project-title a:focus-visible) .showcase-frame {
+  border-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .showcase-media {
@@ -441,7 +457,7 @@ figcaption,
   background-color: #ffffff;
 }
 
-.showcase-frame:hover .showcase-media {
+.showcase-item:has(.project-title a:hover) .showcase-media {
   transform: scale(1.02);
 }
 
@@ -450,15 +466,6 @@ figcaption,
   .prose figure img {
     filter: brightness(0.82) contrast(1.05);
   }
-}
-
-.project-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
-  margin-bottom: var(--space-2);
 }
 
 .project-title {
@@ -470,6 +477,13 @@ figcaption,
 .project-title a {
   color: var(--ink);
   text-decoration: none;
+}
+
+.showcase-item .project-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .project-title a:hover {
@@ -530,6 +544,32 @@ figcaption,
   display: inline-flex;
   align-items: center;
   min-height: 1.75rem;
+}
+
+.showcase-item a.action-primary,
+.showcase-item a.action-secondary {
+  position: relative;
+  z-index: 2;
+}
+
+.showcase-item span.action-primary {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: opacity var(--transition-fast);
+}
+
+.showcase-item span.action-secondary {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: opacity var(--transition-fast);
+}
+
+.showcase-item:has(.project-title a:hover) span.action-primary,
+.showcase-item:has(.project-title a:hover) span.action-secondary {
+  opacity: 0.84;
 }
 
 /* Conversation / Building Now Strip */
@@ -616,7 +656,6 @@ figcaption,
   padding: 0.1em 0.35em;
   border: 1px solid var(--hair);
   overflow-wrap: anywhere;
-  word-break: break-word;
 }
 
 .prose pre {
@@ -656,7 +695,6 @@ figcaption,
   overflow-x: auto;
   max-width: 100%;
   margin-block: var(--space-6);
-  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -838,6 +876,7 @@ th {
 }
 
 .phone-frame {
+  position: relative;
   display: block;
   border-radius: 14px;
   overflow: hidden;
@@ -946,4 +985,24 @@ th {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
+}
+
+.footer-links a,
+.section-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  min-width: 1.5rem;
+}
+
+@media (pointer: coarse) {
+  .footer-links {
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .footer-links a,
+  .section-head a {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
 }
