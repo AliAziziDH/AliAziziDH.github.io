@@ -1,7 +1,6 @@
 ---
 title: "Allocator"
 summary: "10-round, 100-unit stochastic resource-allocation puzzle on Google Playground: navigate supply shocks and outperform the mathematical optimum."
-category: "game"
 world: "games"
 actionVerb: "Play"
 status: "active"

@@ -1,7 +1,6 @@
 ---
 title: "orchestrator_core"
 summary: "24-module Python ML control plane: atomic ledger, SLSQP OOF blending, conformal intervals, and 81 CI-tested checks."
-category: "library"
 world: "tools"
 actionVerb: "Inspect Code"
 status: "maintained"
