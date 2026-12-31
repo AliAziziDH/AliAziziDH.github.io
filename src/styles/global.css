@@ -47,7 +47,8 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.table-scroll:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 2px;
@@ -651,15 +652,17 @@ figcaption,
   color: var(--mute);
 }
 
-table {
-  display: block;
+.table-scroll {
   overflow-x: auto;
   max-width: 100%;
+  margin-block: var(--space-6);
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9375rem;
-  margin-block: var(--space-6);
-  -webkit-overflow-scrolling: touch;
 }
 
 th,

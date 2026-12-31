@@ -175,6 +175,20 @@ for (const file of htmlFiles) {
       }
     }
   }
+
+  // Accessible table structure check
+  for (const table of root.querySelectorAll('table')) {
+    const scrollRegion = table.closest('.table-scroll');
+    if (!scrollRegion || scrollRegion.getAttribute('tabindex') !== '0') {
+      fail(`${route}: <table> missing focusable .table-scroll[tabindex="0"] ancestor`);
+    }
+  }
+  for (const th of root.querySelectorAll('th')) {
+    const scope = th.getAttribute('scope')?.trim();
+    if (!scope) {
+      fail(`${route}: <th> missing required scope attribute ("${th.text.trim()}")`);
+    }
+  }
 }
 
 // 1b. Verify required webmanifest icons exist in dist
