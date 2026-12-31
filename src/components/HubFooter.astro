@@ -1,5 +1,5 @@
 ---
-import { CONTACT } from '../data/contact';
+import { CONTACT, buildHubEmailHref } from '../data/contact';
 
 const buildYear = new Date().getUTCFullYear();
 ---
@@ -10,7 +10,7 @@ const buildYear = new Date().getUTCFullYear();
     <ul class="footer-links">
       {CONTACT.hubEmail && (
         <li>
-          <a href={`mailto:${CONTACT.hubEmail}`}>{CONTACT.hubEmail}</a>
+          <a href={buildHubEmailHref(CONTACT.hubEmail, 'footer')}>{CONTACT.hubEmail}</a>
         </li>
       )}
       <li>
